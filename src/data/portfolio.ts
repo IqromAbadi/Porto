@@ -19,8 +19,12 @@ export interface CaseStudyData {
   challenge: string;
   solution: string;
   architecture: string[];
-  result: string;
-  metrics: { label: string; value: string }[];
+  result: string | string[];
+  metrics: { label: string; value: string; caption?: string }[];
+  storeLinks?: {
+    playStoreUrl?: string;
+    appStoreUrl?: string;
+  };
   gradient: string;
 }
 
@@ -69,7 +73,7 @@ export const projects: Project[] = [
     name: "Pressensi",
     description:
       "Enterprise attendance platform for field operators deployed across Java Island with nationwide expansion in progress. Selfie-based check-in with geofencing, scheduling, inspection, inventory, and ticketing modules.",
-    impact: "177 Acquisitions • 268 MAU • Play Store + App Store",
+    impact: "331 Active Devices • 69.9% Latest Version • Android + iOS",
     tech: ["Flutter", "REST API", "Geofencing", "Firebase", "Android", "iOS"],
     color: "#FF6B00",
     image: "/projects/pressensi.jpg",
@@ -178,13 +182,33 @@ export const caseStudies: CaseStudyData[] = [
       "Firebase for real-time data synchronization",
       "Google Play Store & App Store publishing",
     ],
-    result:
-      "Deployed across Java Island with nationwide expansion in progress. Published on both Google Play Store and Apple App Store. Achieved 177 device acquisitions (+37%), 268 monthly active users (+44%), and 51% 7-day retention (+82%) in the last 28 days. App Store: 78 first-time downloads (+255%), 1.27K impressions (+37%), and 13% conversion rate. Android vitals: 0.23% crash rate with 6.33s cold start.",
-    metrics: [
-      { label: "Acquisitions", value: "177" },
-      { label: "MAU", value: "268" },
-      { label: "7-Day Ret.", value: "51%" },
+    result: [
+      "Deployed across Java Island with nationwide expansion in progress and published on both Google Play Store and Apple App Store. On Android, the 23 August 2026 production release reached 100% rollout with 242 release installs and 69.9% latest-version adoption. The latest release currently records a 0.00% crash rate, while monthly active devices increased to 331 (+3%).",
+      "On iOS, App Store visibility and adoption continue to grow, with 2.54K impressions (+157%), 1.2K product page views (+952%), 60 first-time downloads (+42.9%), 137 redownloads (+427%), and 907 app updates (+430%).",
     ],
+    metrics: [
+      {
+        label: "Active Devices",
+        value: "331",
+        caption: "+3% · Last 28 days",
+      },
+      {
+        label: "Latest Version",
+        value: "69.9%",
+        caption: "Install Base",
+      },
+      {
+        label: "Release Crash",
+        value: "0.00%",
+        caption: "Latest Release",
+      },
+    ],
+    storeLinks: {
+      playStoreUrl:
+        "https://play.google.com/store/apps/details?id=com.ads.pressensi",
+      appStoreUrl:
+        "https://apps.apple.com/id/app/my-pressence/id6753669016",
+    },
     gradient: "from-orange-500 to-amber-600",
   },
   {
@@ -335,7 +359,7 @@ export const experiences: Experience[] = [
 export const metrics: Metric[] = [
   { value: "12+", label: "Mobile Apps Built" },
   { value: "249+", label: "Total Devices" },
-  { value: "268", label: "Monthly Active Users" },
+  { value: "331", label: "Monthly Active Devices" },
   { value: "Play Store + App Store", label: "Published On" },
 ];
 

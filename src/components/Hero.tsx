@@ -85,7 +85,7 @@ export default function Hero() {
               {[
                 { value: "12+", label: "Apps Built" },
                 { value: "249+", label: "Devices Deployed" },
-                { value: "268", label: "Monthly Active Users" },
+                { value: "331", label: "Monthly Active Devices" },
               ].map((stat) => (
                 <div key={stat.label}>
                   <div className="text-lg sm:text-xl lg:text-2xl font-bold tracking-tight text-[#111111]">
