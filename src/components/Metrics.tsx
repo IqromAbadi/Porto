@@ -67,7 +67,13 @@ export default function Metrics() {
               variants={itemVariants}
               className="group flex flex-col items-center text-center"
             >
-              <span className="text-display-xl text-white transition-colors group-hover:text-[#FF6B00]">
+              <span
+                className={`break-words text-white transition-colors group-hover:text-[#FF6B00] ${
+                  metric.value.length > 6
+                    ? "text-xl sm:text-2xl lg:text-3xl"
+                    : "text-display-xl"
+                }`}
+              >
                 {metric.value}
               </span>
               <span className="mt-3 text-sm font-medium text-[#666666] transition-colors group-hover:text-[#999999]">

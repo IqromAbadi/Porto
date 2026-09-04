@@ -14,7 +14,7 @@ export default function Hero() {
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-screen-2xl px-6 lg:px-12 pt-16 sm:pt-20 lg:pt-0">
-        <div className="grid items-start lg:items-center gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-24">
+        <div className="grid grid-cols-1 items-start lg:items-center gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-24">
           {/* Left Content */}
           <div className="flex flex-col gap-6 sm:gap-8 lg:gap-10">
             <motion.div

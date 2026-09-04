@@ -53,7 +53,7 @@ export default function Contact() {
   return (
     <section id="contact" className="relative bg-white py-32 lg:py-40">
       <div className="mx-auto max-w-screen-2xl px-6 lg:px-12">
-        <div className="grid gap-16 lg:grid-cols-2 lg:gap-24">
+        <div className="grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-24">
           {/* Left - Headline */}
           <motion.div
             ref={ref}
@@ -117,11 +117,11 @@ export default function Contact() {
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F8F8F8] transition-colors group-hover:bg-white">
                     <Icon className="h-5 w-5 text-[#111111] transition-colors group-hover:inherit" />
                   </div>
-                  <div className="flex-1">
+                  <div className="min-w-0 flex-1">
                     <div className="text-xs font-semibold uppercase tracking-wider text-[#999999] group-hover:text-inherit">
                       {method.label}
                     </div>
-                    <div className="mt-0.5 text-sm font-medium text-[#111111]">
+                    <div className="mt-0.5 break-all text-sm font-medium text-[#111111]">
                       {method.value}
                     </div>
                   </div>

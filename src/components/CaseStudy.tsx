@@ -53,7 +53,7 @@ export default function CaseStudy() {
               className="space-y-16"
             >
               {/* Problem & Challenge */}
-              <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-24">
+              <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-24">
                 <motion.div variants={fadeInUp} className="flex flex-col gap-6">
                   <div className="inline-flex items-center gap-2 self-start rounded-full border border-[#EAEAEA] bg-white px-4 py-1.5">
                     <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
@@ -114,7 +114,7 @@ export default function CaseStudy() {
               </div>
 
               {/* Solution & Result */}
-              <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-24">
+              <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-24">
                 <motion.div variants={fadeInUp} className="flex flex-col gap-6">
                   <div className="inline-flex items-center gap-2 self-start rounded-full border border-[#EAEAEA] bg-white px-4 py-1.5">
                     <span className="h-1.5 w-1.5 rounded-full bg-green-400" />

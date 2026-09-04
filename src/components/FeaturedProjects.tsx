@@ -67,7 +67,7 @@ export default function FeaturedProjects() {
                 variants={itemVariants}
                 className={`group relative overflow-hidden rounded-2xl lg:rounded-3xl border border-[#EAEAEA] ${colors.bg} card-hover`}
               >
-                <div className="grid items-center gap-6 lg:gap-16 p-5 lg:p-12 lg:grid-cols-2">
+                <div className="grid grid-cols-1 items-center gap-6 lg:gap-16 p-5 lg:p-12 lg:grid-cols-2">
                   {/* Project Image Gallery */}
                   <div className="relative order-2 lg:order-1">
                     <ProjectGalleryPreview
@@ -130,7 +130,7 @@ export default function FeaturedProjects() {
           <h3 className="mb-8 text-lg font-semibold text-[#111111]">
             More Projects
           </h3>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {additionalProjects.map((name, i) => (
               <div
                 key={i}

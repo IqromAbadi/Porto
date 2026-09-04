@@ -46,7 +46,7 @@ export default function Experience() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, margin: "-50px" }}
-                className={`relative grid gap-8 lg:grid-cols-2 lg:gap-16 ${
+                className={`relative grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-16 ${
                   index % 2 === 1 ? "lg:text-right" : ""
                 }`}
               >

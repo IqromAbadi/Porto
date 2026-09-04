@@ -65,7 +65,7 @@ export default function TechStack() {
           variants={containerVariants}
           initial="hidden"
           animate={isVisible ? "visible" : "hidden"}
-          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
         >
           {techCategories.map((category) => {
             const Icon = iconComponents[category.icon] || Cpu;
@@ -90,12 +90,12 @@ export default function TechStack() {
                   {category.items.map((item) => (
                     <div
                       key={item.name}
-                      className="flex items-center justify-between"
+                      className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1"
                     >
-                      <span className="text-sm font-medium text-[#666666] transition-colors group-hover:text-[#111111]">
+                      <span className="min-w-0 flex-1 break-words text-sm font-medium text-[#666666] transition-colors group-hover:text-[#111111]">
                         {item.name}
                       </span>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-shrink-0 items-center gap-2">
                         <div
                           className={`h-1.5 w-1.5 rounded-full ${levelColors[item.level]}`}
                         />
