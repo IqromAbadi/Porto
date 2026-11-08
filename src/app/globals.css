@@ -5,13 +5,14 @@
 @tailwind utilities;
 
 :root {
-  --primary: #ff6b00;
-  --primary-rgb: 255, 107, 0;
-  --background: #ffffff;
-  --surface: #f8f8f8;
-  --border: #eaeaea;
-  --text: #111111;
-  --muted: #666666;
+  --primary: #1d5bd8;
+  --primary-rgb: 29, 91, 216;
+  --teal-rgb: 14, 159, 154;
+  --background: #f3f6fb;
+  --surface: #f8fafd;
+  --border: #d9e2f0;
+  --text: #0b1b33;
+  --muted: #4b5a73;
 }
 
 * {
@@ -37,9 +38,39 @@ body {
   overflow-x: hidden;
 }
 
+/*
+ * Page backdrop. Glass only reads as glass when there is color behind it to
+ * blur, so the page carries two soft, fixed color fields (blue top-right,
+ * teal lower-left). Fixed so the glass surfaces shift tint as they scroll.
+ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 60% 50% at 85% 5%,
+      rgba(var(--primary-rgb), 0.24),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 45% at 5% 75%,
+      rgba(var(--teal-rgb), 0.18),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 45% 40% at 70% 60%,
+      rgba(var(--primary-rgb), 0.1),
+      transparent 70%
+    ),
+    var(--background);
+}
+
 ::selection {
-  background-color: rgba(var(--primary-rgb), 0.2);
-  color: #111111;
+  background-color: rgba(var(--primary-rgb), 0.18);
+  color: var(--text);
 }
 
 /* Custom scrollbar */
@@ -52,47 +83,61 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d1d1d1;
+  background: #b9c6db;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a1a1a1;
+  background: #8a9bb8;
 }
 
-/* Glass morphism utility */
+/*
+ * Glass tiers. Three levels so hierarchy survives:
+ *   .glass-strong  navbar and overlays (most opaque, sits above everything)
+ *   .glass         primary cards (projects, stack, contact)
+ *   .glass-dark    panels on the navy metrics band
+ * Small elements inside a glass card stay solid white; glass on glass blurs
+ * twice and flattens the layers.
+ */
+.glass-strong {
+  background: rgba(248, 250, 253, 0.78);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 1px 0 rgba(11, 27, 51, 0.04);
+}
+
 .glass {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.32) 100%
+  );
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 1px 2px rgba(11, 27, 51, 0.04);
 }
 
 .glass-dark {
-  background: rgba(17, 17, 17, 0.8);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-/* Gradient text utility */
-.gradient-text {
-  background: linear-gradient(135deg, #ff6b00 0%, #ff9a3d 50%, #ff6b00 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Shimmer effect */
-.shimmer {
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 107, 0, 0.08) 50%,
-    transparent 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 2s linear infinite;
+/* Without backdrop-filter support, fall back to near-solid surfaces. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass,
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.94);
+  }
+  .glass-dark {
+    background: rgba(20, 40, 75, 0.9);
+  }
 }
 
 /* Section divider */
@@ -101,104 +146,28 @@ body {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    #eaeaea 50%,
+    var(--border) 50%,
     transparent 100%
   );
 }
 
-/* Card hover effect */
+/* Card hover: one elevation step, only on the project cards. */
 .card-hover {
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .card-hover:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 60px -12px rgba(0, 0, 0, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 24px 48px -16px rgba(29, 91, 216, 0.18);
 }
 
 /* Mask text reveal */
 .mask-reveal {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-}
-
-/* ── Orbit Images ─────────────────────────── */
-.orbit-container {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: visible;
-}
-
-.orbit-scaling-container {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-}
-
-.orbit-rotation-wrapper {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.orbit-item {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  offset-rotate: 0deg;
-  border-radius: 1rem;
-  overflow: hidden;
-  background: #fff;
-  box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.08),
-    0 2px 8px rgba(0, 0, 0, 0.04);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.orbit-item:hover {
-  transform: scale(1.15);
-  box-shadow:
-    0 16px 48px rgba(0, 0, 0, 0.12),
-    0 4px 12px rgba(0, 0, 0, 0.06);
-  z-index: 10;
-}
-
-.orbit-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.orbit-center-content {
-  position: relative;
-  z-index: 5;
-}
-
-@keyframes orbit-spin {
-  from {
-    offset-distance: 0%;
-  }
-  to {
-    offset-distance: 100%;
-  }
-}
-
-@keyframes orbit-spin-reverse {
-  from {
-    offset-distance: 100%;
-  }
-  to {
-    offset-distance: 0%;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

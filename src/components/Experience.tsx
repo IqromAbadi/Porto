@@ -17,7 +17,7 @@ export default function Experience() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.05 });
 
   return (
-    <section id="experience" className="relative bg-[#F8F8F8] py-32 lg:py-40">
+    <section id="experience" className="relative border-y border-white/70 bg-white/40 py-32 lg:py-40">
       <div className="mx-auto max-w-screen-2xl px-6 lg:px-12">
         {/* Section Header */}
         <motion.div
@@ -27,16 +27,16 @@ export default function Experience() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="mb-20"
         >
-          <span className="text-sm font-semibold uppercase tracking-[0.2em] text-[#FF6B00]">
+          <span className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
             Career
           </span>
-          <h2 className="mt-4 text-display-lg text-[#111111]">Experience</h2>
+          <h2 className="mt-4 text-display-lg text-ink">Experience</h2>
         </motion.div>
 
         {/* Timeline */}
         <div className="relative">
           {/* Vertical line */}
-          <div className="absolute left-0 top-2 h-full w-px bg-[#EAEAEA] lg:left-1/2 lg:-translate-x-px" />
+          <div className="absolute left-0 top-2 h-full w-px bg-line lg:left-1/2 lg:-translate-x-px" />
 
           <div className="space-y-20">
             {experiences.map((exp, index) => (
@@ -46,13 +46,11 @@ export default function Experience() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, margin: "-50px" }}
-                className={`relative grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-16 ${
-                  index % 2 === 1 ? "lg:text-right" : ""
-                }`}
+                className="relative grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-16"
               >
                 {/* Timeline dot */}
                 <div className="absolute left-0 top-2 flex h-2.5 w-2.5 -translate-x-[5px] items-center justify-center lg:left-1/2 lg:-translate-x-[5px]">
-                  <div className="h-2.5 w-2.5 rounded-full border-2 border-[#FF6B00] bg-white ring-4 ring-orange-50" />
+                  <div className="h-2.5 w-2.5 rounded-full border-2 border-primary bg-white ring-4 ring-primary-50" />
                 </div>
 
                 {/* Left column (period on even, content on odd) */}
@@ -65,17 +63,17 @@ export default function Experience() {
                     }`}
                   >
                     {/* Period badge */}
-                    <span className="inline-block rounded-full border border-[#EAEAEA] bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#FF6B00]">
+                    <span className="inline-block rounded-full border border-line bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
                       {exp.period}
                     </span>
 
-                    <h3 className="mt-5 text-display-sm text-[#111111]">
+                    <h3 className="mt-5 text-display-sm text-ink">
                       {exp.role}
                     </h3>
-                    <p className="mt-2 text-base font-medium text-[#666666]">
+                    <p className="mt-2 text-base font-medium text-muted">
                       {exp.company}
                     </p>
-                    <p className="mt-4 text-sm leading-relaxed text-[#999999]">
+                    <p className="mt-4 text-sm leading-relaxed text-faint">
                       {exp.description}
                     </p>
 
@@ -88,11 +86,11 @@ export default function Experience() {
                       {exp.achievements.map((achievement, i) => (
                         <li
                           key={i}
-                          className={`flex items-start gap-3 text-sm text-[#666666] ${
+                          className={`flex items-start gap-3 text-sm text-muted ${
                             index % 2 === 0 ? "lg:flex-row-reverse" : ""
                           }`}
                         >
-                          <span className="mt-1.5 block h-1 w-1 flex-shrink-0 rounded-full bg-[#FF6B00]" />
+                          <span className="mt-1.5 block h-1 w-1 flex-shrink-0 rounded-full bg-primary" />
                           {achievement}
                         </li>
                       ))}

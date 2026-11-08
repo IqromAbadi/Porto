@@ -6,7 +6,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative border-t border-[#EAEAEA] bg-white">
+    <footer className="relative border-t border-line/70">
       <div className="mx-auto max-w-screen-2xl px-6 py-12 lg:px-12">
         <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
           {/* Logo */}
@@ -15,9 +15,9 @@ export default function Footer() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="text-lg font-bold tracking-tight text-[#111111] transition-colors hover:text-[#FF6B00]"
+            className="inline-flex min-h-11 items-center text-lg font-bold tracking-tight text-ink transition-colors hover:text-primary"
           >
-            Iqrom<span className="text-[#FF6B00]">.</span>
+            Iqrom<span className="text-accent">.</span>
           </motion.a>
 
           {/* Links */}
@@ -26,7 +26,7 @@ export default function Footer() {
               <a
                 key={link}
                 href={`#${link.toLowerCase().replace(/\s+/g, '-')}`}
-                className="text-sm text-[#666666] transition-colors hover:text-[#111111]"
+                className="text-sm text-muted transition-colors hover:text-ink"
               >
                 {link}
               </a>
@@ -38,7 +38,7 @@ export default function Footer() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="text-sm text-[#999999]"
+            className="text-sm text-faint"
           >
             &copy; {currentYear} Iqrom Abadi. All rights reserved.
           </motion.p>

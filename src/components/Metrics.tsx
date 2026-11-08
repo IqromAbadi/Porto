@@ -26,20 +26,12 @@ export default function Metrics() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
 
   return (
-    <section className="relative bg-[#111111] py-32 lg:py-40 overflow-hidden">
-      {/* Background pattern */}
+    <section className="relative bg-ink py-32 lg:py-40 overflow-hidden">
+      {/* Background color fields */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(255,107,0,0.08),transparent_70%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(255,107,0,0.04),transparent_50%)]" />
-        {/* Grid pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)",
-            backgroundSize: "60px 60px",
-          }}
-        />
+        {/* Blue and teal fields give the glass panel something to blur */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_25%_40%,rgba(29,91,216,0.35),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_70%,rgba(14,159,154,0.22),transparent_55%)]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
@@ -50,7 +42,7 @@ export default function Metrics() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="mb-16 text-center"
         >
-          <span className="text-sm font-semibold uppercase tracking-[0.2em] text-[#FF6B00]/80">
+          <span className="text-sm font-semibold uppercase tracking-[0.2em] text-primary-300">
             Impact by the Numbers
           </span>
         </motion.div>
@@ -59,7 +51,7 @@ export default function Metrics() {
           variants={containerVariants}
           initial="hidden"
           animate={isVisible ? "visible" : "hidden"}
-          className="grid grid-cols-2 gap-8 lg:grid-cols-4 lg:gap-12"
+          className="glass-dark grid grid-cols-2 gap-8 rounded-3xl px-6 py-10 sm:px-10 lg:grid-cols-4 lg:gap-12 lg:py-14"
         >
           {metrics.map((metric) => (
             <motion.div
@@ -68,15 +60,15 @@ export default function Metrics() {
               className="group flex flex-col items-center text-center"
             >
               <span
-                className={`break-words text-white transition-colors group-hover:text-[#FF6B00] ${
+                className={`break-words text-white transition-colors group-hover:text-primary-300 ${
                   metric.value.length > 6
-                    ? "text-xl sm:text-2xl lg:text-3xl"
+                    ? "text-xl font-bold leading-tight tracking-tight sm:text-2xl lg:text-3xl"
                     : "text-display-xl"
                 }`}
               >
                 {metric.value}
               </span>
-              <span className="mt-3 text-sm font-medium text-[#666666] transition-colors group-hover:text-[#999999]">
+              <span className="mt-3 text-sm font-medium text-white/60 transition-colors group-hover:text-white/80">
                 {metric.label}
               </span>
             </motion.div>
@@ -88,7 +80,7 @@ export default function Metrics() {
           initial={{ scaleX: 0 }}
           animate={isVisible ? { scaleX: 1 } : {}}
           transition={{ duration: 1, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="mx-auto mt-20 h-px w-24 bg-gradient-to-r from-transparent via-[#FF6B00]/40 to-transparent"
+          className="mx-auto mt-20 h-px w-24 bg-gradient-to-r from-transparent via-primary-400/50 to-transparent"
         />
       </div>
     </section>

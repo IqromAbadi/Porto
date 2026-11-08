@@ -56,9 +56,9 @@ export const projects: Project[] = [
       "Integrated Toilet Management System — a real-time monitoring platform deployed at Soekarno-Hatta International Airport. Tracks facility conditions via IoT sensors with Android TV dashboard for 24/7 operational display across Domestic and International terminals.",
     impact: "Deployed at Soekarno-Hatta Airport",
     tech: ["Flutter", "GetX", "WebSocket", "IoT", "Android TV", "MDM"],
-    color: "#FF6B00",
+    color: "#1D5BD8",
     image: "/projects/itms.jpg",
-    gradient: "from-orange-500/10 to-amber-500/5",
+    gradient: "from-primary-500/10 to-teal-500/5",
     galleryImages: [
       "/projects/itms/preview-1.jpg",
       "/projects/itms/preview-2.jpg",
@@ -75,9 +75,9 @@ export const projects: Project[] = [
       "Enterprise attendance platform for field operators deployed across Java Island with nationwide expansion in progress. Selfie-based check-in with geofencing, scheduling, inspection, inventory, and ticketing modules.",
     impact: "331 Active Devices • 69.9% Latest Version • Android + iOS",
     tech: ["Flutter", "REST API", "Geofencing", "Firebase", "Android", "iOS"],
-    color: "#FF6B00",
+    color: "#1D5BD8",
     image: "/projects/pressensi.jpg",
-    gradient: "from-orange-500/10 to-amber-500/5",
+    gradient: "from-primary-500/10 to-teal-500/5",
     galleryImages: [
       "/projects/pressensi/preview-1.jpg",
       "/projects/pressensi/preview-2.jpg",
@@ -94,9 +94,9 @@ export const projects: Project[] = [
       "Smart Meeting Room system deployed across all meeting rooms at Sarinah Building, Jakarta. IoT-based room booking, real-time availability, and environmental monitoring on 21 devices. Published on Google Play Store.",
     impact: "21 Devices • Google Play Store",
     tech: ["Flutter", "Clean Architecture", "MVVM", "Socket.IO", "REST API"],
-    color: "#FF6B00",
+    color: "#1D5BD8",
     image: "/projects/tilikeen.jpg",
-    gradient: "from-orange-500/10 to-amber-500/5",
+    gradient: "from-primary-500/10 to-teal-500/5",
     galleryImages: [
       "/projects/tilikeen/preview-1.jpg",
       "/projects/tilikeen/preview-2.jpg",
@@ -112,9 +112,9 @@ export const projects: Project[] = [
       "Digital learning platform for M-IDES Skadik 502, Subang — West Java. Supports attendance, exams, quizzes, assignments, and event scheduling with multimedia learning materials.",
     impact: "Educational Platform • Huawei Tablets",
     tech: ["Flutter", "REST API", "PDF", "MP3/MP4", "Huawei Optimized"],
-    color: "#FF6B00",
+    color: "#1D5BD8",
     image: "/projects/mides.jpg",
-    gradient: "from-orange-500/10 to-amber-500/5",
+    gradient: "from-primary-500/10 to-teal-500/5",
     galleryImages: [
       "/projects/mides/preview-1.jpg",
       "/projects/mides/preview-2.jpg",
@@ -123,6 +123,18 @@ export const projects: Project[] = [
       "/projects/mides/preview-5.jpg",
       "/projects/mides/preview-6.jpg",
     ],
+  },
+  {
+    id: "incognify",
+    name: "Incognify Utility",
+    description:
+      "Android app for monitoring and configuring Teltonika GPS trackers over Bluetooth, plus live view and recording downloads for 4G dashcams and MDVRs over the device's Wi-Fi. Third-party app, not affiliated with Teltonika. Published on Google Play.",
+    impact: "Google Play • GPS trackers + dashcams in one app",
+    tech: ["Flutter", "GetX", "Kotlin", "Bluetooth Classic", "FFmpeg", "WebView"],
+    color: "#1D5BD8",
+    image: "/projects/incognify_utility/feature.jpg",
+    gradient: "from-primary-500/10 to-teal-500/5",
+    galleryImages: ["/projects/incognify_utility/feature.jpg"],
   },
 ];
 
@@ -163,7 +175,7 @@ export const caseStudies: CaseStudyData[] = [
       { label: "Platform", value: "Android TV" },
       { label: "Protocol", value: "WebSocket IoT" },
     ],
-    gradient: "from-orange-500 to-amber-600",
+    gradient: "from-primary-500 to-teal-500",
   },
   {
     id: "pressensi-case",
@@ -209,7 +221,7 @@ export const caseStudies: CaseStudyData[] = [
       appStoreUrl:
         "https://apps.apple.com/id/app/my-pressence/id6753669016",
     },
-    gradient: "from-orange-500 to-amber-600",
+    gradient: "from-primary-500 to-teal-500",
   },
   {
     id: "tilikeen-case",
@@ -236,7 +248,7 @@ export const caseStudies: CaseStudyData[] = [
       { label: "Location", value: "Sarinah" },
       { label: "Store", value: "Play Store" },
     ],
-    gradient: "from-orange-500 to-amber-600",
+    gradient: "from-primary-500 to-teal-500",
   },
   {
     id: "mides-case",
@@ -263,7 +275,40 @@ export const caseStudies: CaseStudyData[] = [
       { label: "Platform", value: "Huawei Tablet" },
       { label: "Device", value: "51" },
     ],
-    gradient: "from-blue-500 to-indigo-600",
+    gradient: "from-primary-600 to-primary-400",
+  },
+  {
+    id: "incognify-case",
+    projectName: "Incognify Utility: Tracker & Dashcam Toolkit",
+    role: "Mobile Engineer",
+    problem:
+      "Checking a vehicle's Teltonika GPS tracker and its 4G dashcam or MDVR meant switching between two separate vendor tools: one to read tracker status over Bluetooth, another to watch and pull video over Wi-Fi. Our team needed both jobs in a single Android app it could maintain and publish.",
+    challenge:
+      "Both devices had to be driven at the protocol level. The tracker mixes ASCII commands and binary FMBX frames with CRC-16 on one Bluetooth RFCOMM channel, and its data arrives split, merged, or cut across reads. The dashcam side uses XML messages over TCP and raw H.264 frames. Any command that changes a device (configuration, counter reset, reboot) also had to be impossible to send by accident.",
+    solution:
+      "Built the app end to end in Flutter with GetX, with a Kotlin bridge for Bluetooth Classic. A stream decoder separates ASCII lines from binary frames, checks CRC-16, and parses TLV fields, keeping unknown fields as raw data instead of guessing their meaning. A handshake state machine handles timeouts and auto-reconnect. Reads run automatically; every write, reset, and reboot needs operator confirmation and passes a server-domain guard first. On the dashcam side, a TCP client drives the MDVR, live video is relayed to a local player, and recordings download in a background isolate, convert to MP4 with FFmpeg, and save to the gallery.",
+    architecture: [
+      "Flutter with GetX, layered into app, data, domain, and core",
+      "Kotlin platform channels for Bluetooth Classic RFCOMM (SPP)",
+      "CRC-16 checked FMBX frames and TLV parsing",
+      "XML over TCP for MDVR control and H.264 live relay",
+      "FFmpeg conversion of downloaded recordings to MP4",
+      "WebView for the device's own web UI in 6 languages",
+    ],
+    result: [
+      "Published on Google Play as Incognify Utility. On a physical FMB130 tracker, the app completes the full handshake, reads the server configuration, shows device info, and resets GPRS counters, each confirmed on hardware.",
+      "54 test files cover the protocol parsers, CRC framing, reset-counter edge cases (split frames, timeouts, disconnects), and the dashcam flows, which run against a fake device over real sockets.",
+    ],
+    metrics: [
+      { label: "I/O fields", value: "121", caption: "Per device & firmware" },
+      { label: "Languages", value: "6", caption: "Synced with device web UI" },
+      { label: "Test files", value: "54", caption: "Protocol, UI, fake device" },
+    ],
+    storeLinks: {
+      playStoreUrl:
+        "https://play.google.com/store/apps/details?id=com.ayodya.teltonika",
+    },
+    gradient: "from-primary-500 to-teal-500",
   },
 ];
 

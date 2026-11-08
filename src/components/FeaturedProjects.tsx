@@ -6,13 +6,6 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { projects, additionalProjects } from "@/data/portfolio";
 import ProjectGalleryPreview from "./ProjectGalleryPreview";
 
-const projectColors: Record<string, { bg: string }> = {
-  itms: { bg: "bg-orange-50" },
-  pressensi: { bg: "bg-gray-100" },
-  tilikeen: { bg: "bg-orange-50" },
-  mides: { bg: "bg-gray-100" },
-};
-
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
@@ -34,7 +27,7 @@ export default function FeaturedProjects() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
 
   return (
-    <section id="projects" className="relative bg-white py-32 lg:py-40">
+    <section id="projects" className="relative py-32 lg:py-40">
       <div className="mx-auto max-w-screen-2xl px-6 lg:px-12">
         {/* Section Header */}
         <motion.div
@@ -44,10 +37,10 @@ export default function FeaturedProjects() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="mb-20"
         >
-          <span className="text-sm font-semibold uppercase tracking-[0.2em] text-[#FF6B00]">
+          <span className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
             Portfolio
           </span>
-          <h2 className="mt-4 text-display-lg text-[#111111]">
+          <h2 className="mt-4 text-display-lg text-ink">
             Selected Works
           </h2>
         </motion.div>
@@ -60,12 +53,11 @@ export default function FeaturedProjects() {
           className="space-y-6"
         >
           {projects.map((project) => {
-            const colors = projectColors[project.id];
             return (
               <motion.div
                 key={project.id}
                 variants={itemVariants}
-                className={`group relative overflow-hidden rounded-2xl lg:rounded-3xl border border-[#EAEAEA] ${colors.bg} card-hover`}
+                className={`group relative overflow-hidden rounded-2xl lg:rounded-3xl glass card-hover`}
               >
                 <div className="grid grid-cols-1 items-center gap-6 lg:gap-16 p-5 lg:p-12 lg:grid-cols-2">
                   {/* Project Image Gallery */}
@@ -79,10 +71,10 @@ export default function FeaturedProjects() {
                   {/* Project Details */}
                   <div className="order-1 flex flex-col gap-6 lg:order-2">
                     <div>
-                      <h3 className="text-display-sm text-[#111111]">
+                      <h3 className="text-display-sm text-ink">
                         {project.name}
                       </h3>
-                      <p className="mt-3 lg:mt-4 max-w-md text-sm sm:text-base leading-relaxed text-[#666666] break-words">
+                      <p className="mt-3 lg:mt-4 max-w-md text-sm sm:text-base leading-relaxed text-muted break-words">
                         {project.description}
                       </p>
                     </div>
@@ -92,7 +84,7 @@ export default function FeaturedProjects() {
                       {project.tech.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-full border border-[#EAEAEA] bg-white px-2.5 sm:px-3.5 py-1 sm:py-1.5 text-[10px] sm:text-xs font-medium text-[#666666] transition-colors hover:border-[#111111] hover:text-[#111111] whitespace-nowrap"
+                          className="rounded-full border border-line bg-white/90 px-2.5 sm:px-3.5 py-1 sm:py-1.5 text-[10px] sm:text-xs font-medium text-muted transition-colors hover:border-primary/40 hover:text-primary whitespace-nowrap"
                         >
                           {tech}
                         </span>
@@ -100,19 +92,20 @@ export default function FeaturedProjects() {
                     </div>
 
                     {/* Impact */}
-                    <div className="flex items-center gap-2 sm:gap-3 rounded-xl sm:rounded-2xl border border-[#EAEAEA] bg-white px-4 sm:px-5 py-2.5 sm:py-3">
-                      <div className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-[#111111] flex-shrink-0">
+                    <div className="flex items-start gap-2 sm:gap-3 rounded-xl sm:rounded-2xl border border-line bg-white px-4 sm:px-5 py-2.5 sm:py-3">
+                      <div className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-primary flex-shrink-0">
                         <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-white" />
                       </div>
                       <div className="min-w-0">
-                        <div className="text-[10px] sm:text-xs text-[#666666]">
+                        <div className="text-[10px] sm:text-xs text-muted">
                           Impact
                         </div>
-                        <div className="text-xs sm:text-sm font-semibold text-[#111111] truncate">
+                        <div className="text-xs sm:text-sm font-semibold leading-snug text-ink break-words">
                           {project.impact}
                         </div>
                       </div>
                     </div>
+
                   </div>
                 </div>
               </motion.div>
@@ -127,16 +120,16 @@ export default function FeaturedProjects() {
           transition={{ duration: 0.7, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="mt-20"
         >
-          <h3 className="mb-8 text-lg font-semibold text-[#111111]">
+          <h3 className="mb-8 text-lg font-semibold text-ink">
             More Projects
           </h3>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {additionalProjects.map((name, i) => (
               <div
                 key={i}
-                className="rounded-xl sm:rounded-2xl border border-[#EAEAEA] bg-white px-4 sm:px-5 py-3 sm:py-4 transition-all duration-300 hover:border-[#111111]/20 hover:shadow-sm"
+                className="rounded-xl sm:rounded-2xl border border-white/70 bg-white/60 px-4 sm:px-5 py-3 sm:py-4 transition-colors duration-300 hover:border-primary/30"
               >
-                <span className="text-xs sm:text-sm font-medium text-[#666666] break-words">
+                <span className="text-xs sm:text-sm font-medium text-muted break-words">
                   {name}
                 </span>
               </div>

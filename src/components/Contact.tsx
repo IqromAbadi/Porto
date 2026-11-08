@@ -18,8 +18,8 @@ const contactMethods = [
     label: "Email",
     value: contactInfo.email,
     href: `mailto:${contactInfo.email}`,
-    color: "group-hover:text-[#FF6B00] group-hover:border-[#FF6B00]",
-    bg: "group-hover:bg-orange-50",
+    color: "group-hover:text-primary group-hover:border-primary",
+    bg: "group-hover:bg-primary-50/80",
   },
   {
     icon: Linkedin,
@@ -34,8 +34,8 @@ const contactMethods = [
   //   label: "GitHub",
   //   value: "View my code",
   //   href: contactInfo.github,
-  //   color: "group-hover:text-[#111111] group-hover:border-[#111111]",
-  //   bg: "group-hover:bg-gray-100",
+  //   color: "group-hover:text-ink group-hover:border-ink",
+  //   bg: "group-hover:bg-mist",
   // },
   {
     icon: MessageCircle,
@@ -51,7 +51,7 @@ export default function Contact() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
 
   return (
-    <section id="contact" className="relative bg-white py-32 lg:py-40">
+    <section id="contact" className="relative py-32 lg:py-40">
       <div className="mx-auto max-w-screen-2xl px-6 lg:px-12">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-24">
           {/* Left - Headline */}
@@ -62,19 +62,19 @@ export default function Contact() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col justify-center"
           >
-            <span className="text-sm font-semibold uppercase tracking-[0.2em] text-[#FF6B00]">
+            <span className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
               Contact
             </span>
-            <h2 className="mt-6 text-display-lg text-[#111111] leading-[1.05]">
+            <h2 className="mt-6 text-display-lg text-ink leading-[1.05]">
               Let&apos;s Build
               <br />
               Great Mobile
               <br />
-              <span className="gradient-text">Products</span>
+              <span className="text-primary">Products</span>
               <br />
               Together
             </h2>
-            <p className="mt-8 max-w-md text-base leading-relaxed text-[#666666]">
+            <p className="mt-8 max-w-md text-base leading-relaxed text-muted">
               Interested in building scalable mobile applications or
               collaborating on your next product? I&apos;d love to hear from
               you.
@@ -83,7 +83,7 @@ export default function Contact() {
             {/* Quick CTA */}
             <a
               href={`mailto:${contactInfo.email}`}
-              className="mt-8 inline-flex items-center gap-3 self-start rounded-full bg-[#FF6B00] px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#111111] hover:shadow-lg hover:shadow-black/10 group"
+              className="mt-8 inline-flex items-center gap-3 self-start rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition-all duration-300 hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 group"
             >
               <Send className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               Send Email
@@ -112,20 +112,20 @@ export default function Contact() {
                     delay: 0.3 + i * 0.1,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className={`group flex items-center gap-5 rounded-2xl border border-[#EAEAEA] bg-white p-6 transition-all duration-500 hover:shadow-lg hover:shadow-black/[0.03] ${method.color} ${method.bg}`}
+                  className={`group flex items-center gap-5 glass rounded-2xl p-6 transition-colors duration-500 ${method.color} ${method.bg}`}
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F8F8F8] transition-colors group-hover:bg-white">
-                    <Icon className="h-5 w-5 text-[#111111] transition-colors group-hover:inherit" />
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/80 transition-colors group-hover:bg-white">
+                    <Icon className="h-5 w-5 text-ink transition-colors group-hover:inherit" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-[#999999] group-hover:text-inherit">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-faint group-hover:text-inherit">
                       {method.label}
                     </div>
-                    <div className="mt-0.5 break-all text-sm font-medium text-[#111111]">
+                    <div className="mt-0.5 break-all text-sm font-medium text-ink">
                       {method.value}
                     </div>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 text-[#CCCCCC] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-inherit" />
+                  <ArrowUpRight className="h-4 w-4 text-faint/50 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-inherit" />
                 </motion.a>
               );
             })}

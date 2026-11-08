@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, X, ImageIcon } from "lucide-react";
 
@@ -18,11 +19,23 @@ function getGalleryGridClass(total: number) {
 }
 
 function getGalleryTileClass(total: number) {
-  if (total >= 6) {
-    return "w-full";
+  // A single image is usually a store feature graphic (2:1), so it gets the
+  // full width at its own ratio instead of a cropped one-third 4:3 tile.
+  if (total === 1) {
+    return "aspect-[2/1] w-full";
   }
 
-  return "w-[calc((100%-0.75rem)/3)] sm:w-[calc((100%-1rem)/3)]";
+  if (total >= 6) {
+    return "aspect-[4/3] w-full";
+  }
+
+  return "aspect-[4/3] w-[calc((100%-0.75rem)/3)] sm:w-[calc((100%-1rem)/3)]";
+}
+
+function screensLabel(total: number, action: string) {
+  return total === 1
+    ? `${action} to enlarge.`
+    : `${total} screens. ${action} to enlarge.`;
 }
 
 function GalleryImageTile({
@@ -38,10 +51,8 @@ function GalleryImageTile({
 
   if (error) {
     return (
-      <div
-        className={`flex items-center justify-center bg-gray-100 ${className}`}
-      >
-        <ImageIcon className="h-8 w-8 text-gray-300" />
+      <div className={`flex items-center justify-center bg-mist ${className}`}>
+        <ImageIcon className="h-8 w-8 text-faint/40" />
       </div>
     );
   }
@@ -77,9 +88,9 @@ function GalleryNavigation({
             onPrev();
           }}
           aria-label="Previous image"
-          className="fixed left-3 top-1/2 z-[60] flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 shadow-xl backdrop-blur-md transition-all hover:scale-110 hover:bg-white sm:left-6"
+          className="fixed left-3 top-1/2 z-[60] flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-white/80 shadow-lg shadow-ink/10 backdrop-blur-md transition-all hover:scale-105 hover:bg-white sm:left-6"
         >
-          <ChevronLeft className="h-5 w-5 text-[#111111]" />
+          <ChevronLeft className="h-5 w-5 text-ink" />
         </button>
       )}
 
@@ -90,9 +101,9 @@ function GalleryNavigation({
             onNext();
           }}
           aria-label="Next image"
-          className="fixed right-3 top-1/2 z-[60] flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 shadow-xl backdrop-blur-md transition-all hover:scale-110 hover:bg-white sm:right-6"
+          className="fixed right-3 top-1/2 z-[60] flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-white/80 shadow-lg shadow-ink/10 backdrop-blur-md transition-all hover:scale-105 hover:bg-white sm:right-6"
         >
-          <ChevronRight className="h-5 w-5 text-[#111111]" />
+          <ChevronRight className="h-5 w-5 text-ink" />
         </button>
       )}
     </>
@@ -111,6 +122,12 @@ export default function ProjectGalleryPreview({
   const [modalIndex, setModalIndex] = useState(0);
 
   const containerRef = useRef<HTMLDivElement>(null);
+
+  // Overlays render into <body> through a portal. The gallery sits inside a
+  // glass card (backdrop-filter + overflow-hidden), which would otherwise
+  // become the containing block for `position: fixed` and clip the lightbox.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   const goNext = useCallback(() => {
     if (activeIndex !== null) {
@@ -165,17 +182,95 @@ export default function ProjectGalleryPreview({
 
   if (total === 0) {
     return (
-      <div className="relative flex aspect-[4/3] w-full items-center justify-center rounded-xl border border-[#EAEAEA] bg-gray-50 sm:rounded-[1.5rem] lg:rounded-[2rem]">
-        <span className="text-sm text-[#999999]">No previews</span>
+      <div className="relative flex aspect-[4/3] w-full items-center justify-center rounded-xl border border-line bg-mist sm:rounded-[1.5rem] lg:rounded-[2rem]">
+        <span className="text-sm text-faint">No previews</span>
       </div>
     );
   }
+
+  const desktopLightbox = (
+    <AnimatePresence>
+      {activeIndex !== null && (
+        <motion.div
+          key="desktop-preview-overlay"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.25 }}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-white/50 p-4 backdrop-blur-2xl backdrop-saturate-150 sm:p-8"
+          onClick={closePreview}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${projectName} preview`}
+        >
+          <motion.figure
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.96 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            onClick={(e) => e.stopPropagation()}
+            className="relative flex flex-col overflow-hidden rounded-2xl border border-white/80 bg-white/60 p-2 shadow-2xl shadow-ink/10 backdrop-blur-xl sm:rounded-3xl"
+          >
+            <div className="relative flex min-h-[200px] min-w-[240px] items-center justify-center overflow-hidden rounded-xl bg-white/50 sm:rounded-2xl">
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-faint/40">
+                <ImageIcon className="mb-2 h-12 w-12 opacity-40 sm:h-16 sm:w-16" />
+                <span className="text-xs text-faint sm:text-sm">
+                  {projectName}, {activeIndex + 1} of {total}
+                </span>
+              </div>
+
+              {/*
+                Both limits are explicit so portrait (1080x1920) and landscape
+                (3086x1940) screenshots always fit whole:
+                height = viewport - overlay padding (4rem) - frame padding (1rem) - caption (~3rem) - 1rem air
+                width  = viewport - room for the prev/next buttons on each side
+              */}
+              <img
+                key={activeIndex}
+                src={displayImages[activeIndex]}
+                alt={`${projectName} preview ${activeIndex + 1}`}
+                className="relative z-10 block h-auto max-h-[calc(100dvh-9rem)] w-auto max-w-[calc(100vw-3rem)] object-contain sm:max-w-[calc(100vw-12rem)]"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
+              />
+
+              <button
+                type="button"
+                onClick={closePreview}
+                className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/80 bg-white/80 text-ink shadow-md backdrop-blur-md transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                aria-label="Close preview"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <figcaption className="flex items-center justify-between gap-4 px-3 pb-1 pt-3">
+              <span className="text-sm font-semibold text-ink">
+                {projectName}
+              </span>
+              <span className="text-xs font-medium tabular-nums text-faint">
+                {activeIndex + 1} / {total}
+              </span>
+            </figcaption>
+          </motion.figure>
+
+          <GalleryNavigation
+            onPrev={goPrev}
+            onNext={goNext}
+            canPrev={total > 1}
+            canNext={total > 1}
+          />
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
 
   return (
     <>
       {/* Desktop Gallery */}
       <div ref={containerRef} className="relative hidden w-full sm:block">
-        <div className="relative overflow-hidden rounded-xl border border-[#EAEAEA] bg-white p-3 shadow-sm sm:rounded-[1.5rem] sm:p-4 lg:rounded-[2rem]">
+        <div className="relative overflow-hidden rounded-xl border border-line bg-white p-3 shadow-sm sm:rounded-[1.5rem] sm:p-4 lg:rounded-[2rem]">
           <motion.div
             animate={{
               opacity: activeIndex !== null ? 0.25 : 1,
@@ -189,11 +284,11 @@ export default function ProjectGalleryPreview({
                 key={i}
                 type="button"
                 onClick={() => setActiveIndex(i)}
-                className={`relative aspect-[4/3] ${getGalleryTileClass(
+                className={`relative ${getGalleryTileClass(
                   total,
-                )} cursor-zoom-in overflow-hidden rounded-xl bg-gray-100 transition-all duration-300 sm:rounded-2xl ${
+                )} cursor-zoom-in overflow-hidden rounded-xl bg-mist transition-all duration-300 sm:rounded-2xl ${
                   activeIndex === i
-                    ? "scale-[1.03] ring-2 ring-[#FF6B00] ring-offset-1"
+                    ? "scale-[1.03] ring-2 ring-primary ring-offset-1"
                     : "hover:scale-[1.02]"
                 }`}
                 aria-label={`Open ${projectName} preview ${i + 1}`}
@@ -206,83 +301,16 @@ export default function ProjectGalleryPreview({
               </button>
             ))}
           </motion.div>
-
-          <AnimatePresence>
-            {activeIndex !== null && (
-              <motion.div
-                key="desktop-preview-overlay"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25 }}
-                className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-md sm:p-8"
-                onClick={closePreview}
-              >
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.94 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.94 }}
-                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                  onClick={(e) => e.stopPropagation()}
-                  className="relative z-10 flex max-h-[90vh] w-auto max-w-[92vw] flex-col overflow-hidden rounded-2xl border border-white/20 bg-white shadow-2xl shadow-black/30 sm:rounded-3xl"
-                >
-                  <div className="relative flex max-h-[82vh] min-h-[200px] items-center justify-center bg-gray-50">
-                    <div className="absolute inset-0 flex flex-col items-center justify-center text-gray-300">
-                      <ImageIcon className="mb-2 h-12 w-12 opacity-40 sm:h-16 sm:w-16" />
-                      <span className="text-xs text-gray-400 sm:text-sm">
-                        {projectName} — {activeIndex + 1}/{total}
-                      </span>
-                    </div>
-
-                    <img
-                      src={displayImages[activeIndex]}
-                      alt={`${projectName} preview ${activeIndex + 1}`}
-                      className="relative z-10 block max-h-[82vh] max-w-[92vw] object-contain"
-                      onError={(e) => {
-                        e.currentTarget.style.display = "none";
-                      }}
-                    />
-
-                    <button
-                      type="button"
-                      onClick={closePreview}
-                      className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-colors hover:bg-black/70"
-                      aria-label="Close preview"
-                    >
-                      <X className="h-4 w-4" />
-                    </button>
-
-                    <div className="absolute bottom-4 left-1/2 z-20 -translate-x-1/2 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white/90 backdrop-blur-sm">
-                      {activeIndex + 1} / {total}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-center border-t border-[#EAEAEA] bg-white px-4 py-3">
-                    <span className="text-sm font-semibold text-[#111111]">
-                      {projectName}
-                    </span>
-                  </div>
-                </motion.div>
-
-                <GalleryNavigation
-                  onPrev={goPrev}
-                  onNext={goNext}
-                  canPrev={total > 1}
-                  canNext={total > 1}
-                />
-              </motion.div>
-            )}
-          </AnimatePresence>
         </div>
 
-        <p className="mt-2 text-center text-[10px] font-medium text-[#999999] sm:mt-3 sm:text-xs">
-          {total} screens — click to preview
+        <p className="mt-2 text-center text-[10px] font-medium text-faint sm:mt-3 sm:text-xs">
+          {screensLabel(total, "Click")}
         </p>
       </div>
 
       {/* Mobile Gallery */}
       <div className="relative w-full sm:hidden">
-        <div className="relative overflow-hidden rounded-xl border border-[#EAEAEA] bg-white p-3 shadow-sm">
+        <div className="relative overflow-hidden rounded-xl border border-line bg-white p-3 shadow-sm">
           <div className={getGalleryGridClass(total)}>
             {displayImages.map((src, i) => (
               <button
@@ -292,9 +320,9 @@ export default function ProjectGalleryPreview({
                   setModalIndex(i);
                   setModalOpen(true);
                 }}
-                className={`relative aspect-[4/3] ${getGalleryTileClass(
+                className={`relative ${getGalleryTileClass(
                   total,
-                )} cursor-pointer overflow-hidden rounded-xl bg-gray-100 transition-transform duration-150 active:scale-95`}
+                )} cursor-pointer overflow-hidden rounded-xl bg-mist transition-transform duration-150 active:scale-95`}
                 aria-label={`Open ${projectName} preview ${i + 1}`}
               >
                 <GalleryImageTile
@@ -307,107 +335,113 @@ export default function ProjectGalleryPreview({
           </div>
         </div>
 
-        <p className="mt-2 text-center text-[10px] font-medium text-[#999999]">
-          {total} screens — tap to view
+        <p className="mt-2 text-center text-[10px] font-medium text-faint">
+          {screensLabel(total, "Tap")}
         </p>
       </div>
 
+      {mounted && createPortal(desktopLightbox, document.body)}
+
       {/* Mobile Modal */}
-      <AnimatePresence>
-        {modalOpen && (
-          <motion.div
-            key="mobile-preview-overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[100] flex flex-col bg-black/90 backdrop-blur-md"
-            onClick={() => setModalOpen(false)}
-          >
-            <div
-              className="safe-top flex items-center justify-between px-4 py-3"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <span className="text-sm font-medium text-white/70">
-                {projectName}
-              </span>
-
-              <button
-                type="button"
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {modalOpen && (
+              <motion.div
+                key="mobile-preview-overlay"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25 }}
+                className="fixed inset-0 z-[100] flex flex-col bg-white/60 backdrop-blur-2xl backdrop-saturate-150"
                 onClick={() => setModalOpen(false)}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 transition-colors hover:bg-white/25"
-                aria-label="Close gallery"
               >
-                <X className="h-5 w-5 text-white" />
-              </button>
-            </div>
-
-            <div
-              className="flex flex-1 flex-col items-center justify-center px-4"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={modalIndex}
-                  src={displayImages[modalIndex]}
-                  alt={`${projectName} preview ${modalIndex + 1}`}
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.22 }}
-                  className="block max-h-[68vh] max-w-[92vw] rounded-2xl object-contain"
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
-                />
-              </AnimatePresence>
-
-              {total > 1 && (
-                <div className="mt-5 flex items-center justify-center gap-4">
-                  <button
-                    type="button"
-                    onClick={goPrev}
-                    aria-label="Previous image"
-                    className="flex h-11 w-11 items-center justify-center rounded-full bg-white/95 shadow-xl backdrop-blur-md transition-all active:scale-95"
-                  >
-                    <ChevronLeft className="h-5 w-5 text-[#111111]" />
-                  </button>
-
-                  <div className="rounded-full bg-white/15 px-4 py-2 text-xs font-medium text-white/80 backdrop-blur-md">
-                    {modalIndex + 1} / {total}
-                  </div>
+                <div
+                  className="safe-top flex items-center justify-between px-4 py-3"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <span className="text-sm font-semibold text-ink">
+                    {projectName}
+                  </span>
 
                   <button
                     type="button"
-                    onClick={goNext}
-                    aria-label="Next image"
-                    className="flex h-11 w-11 items-center justify-center rounded-full bg-white/95 shadow-xl backdrop-blur-md transition-all active:scale-95"
+                    onClick={() => setModalOpen(false)}
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/80 bg-white/80 shadow-md backdrop-blur-md transition-colors hover:bg-white"
+                    aria-label="Close gallery"
                   >
-                    <ChevronRight className="h-5 w-5 text-[#111111]" />
+                    <X className="h-5 w-5 text-ink" />
                   </button>
                 </div>
-              )}
-            </div>
 
-            <div
-              className="safe-bottom flex items-center justify-center gap-2 pb-6 pt-4"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {displayImages.map((_, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => setModalIndex(i)}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    i === modalIndex ? "w-6 bg-white" : "w-1.5 bg-white/30"
-                  }`}
-                  aria-label={`Go to image ${i + 1}`}
-                />
-              ))}
-            </div>
-          </motion.div>
+                <div
+                  className="flex min-h-0 flex-1 flex-col items-center justify-center px-4"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={modalIndex}
+                      src={displayImages[modalIndex]}
+                      alt={`${projectName} preview ${modalIndex + 1}`}
+                      initial={{ opacity: 0, scale: 0.96 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.96 }}
+                      transition={{ duration: 0.22 }}
+                      className="block h-auto max-h-[calc(100dvh-13rem)] w-auto max-w-[calc(100vw-2rem)] rounded-2xl border border-white/80 object-contain shadow-xl shadow-ink/10"
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
+                    />
+                  </AnimatePresence>
+
+                  {total > 1 && (
+                    <div className="mt-5 flex items-center justify-center gap-4">
+                      <button
+                        type="button"
+                        onClick={goPrev}
+                        aria-label="Previous image"
+                        className="flex h-11 w-11 items-center justify-center rounded-full border border-white/80 bg-white/80 shadow-md backdrop-blur-md transition-all active:scale-95"
+                      >
+                        <ChevronLeft className="h-5 w-5 text-ink" />
+                      </button>
+
+                      <div className="rounded-full border border-white/80 bg-white/70 px-4 py-2 text-xs font-medium tabular-nums text-muted backdrop-blur-md">
+                        {modalIndex + 1} / {total}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={goNext}
+                        aria-label="Next image"
+                        className="flex h-11 w-11 items-center justify-center rounded-full border border-white/80 bg-white/80 shadow-md backdrop-blur-md transition-all active:scale-95"
+                      >
+                        <ChevronRight className="h-5 w-5 text-ink" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                <div
+                  className="safe-bottom flex items-center justify-center gap-2 pb-6 pt-4"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {displayImages.map((_, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => setModalIndex(i)}
+                      className={`h-1.5 rounded-full transition-all duration-300 ${
+                        i === modalIndex ? "w-6 bg-primary" : "w-1.5 bg-ink/20"
+                      }`}
+                      aria-label={`Go to image ${i + 1}`}
+                    />
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body,
         )}
-      </AnimatePresence>
     </>
   );
 }

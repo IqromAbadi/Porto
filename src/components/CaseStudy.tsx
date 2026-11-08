@@ -5,6 +5,9 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { caseStudies } from "@/data/portfolio";
 import { Apple, CheckCircle2, Play } from "lucide-react";
 
+// "Pressensi — Nationwide Attendance" -> "Pressensi"
+const appName = (projectName: string) => projectName.split(/\s[—:]\s|:\s/)[0];
+
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
   visible: {
@@ -18,7 +21,7 @@ export default function CaseStudy() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.05 });
 
   return (
-    <section id="case-studies" className="relative bg-[#F8F8F8] py-32 lg:py-40">
+    <section id="case-studies" className="relative border-y border-white/70 bg-white/40 py-32 lg:py-40">
       <div className="mx-auto max-w-screen-2xl px-6 lg:px-12">
         {/* Section Header */}
         <motion.div
@@ -28,11 +31,11 @@ export default function CaseStudy() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="mb-20"
         >
-          <span className="text-sm font-semibold uppercase tracking-[0.2em] text-[#FF6B00]">
+          <span className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
             Deep Dive
           </span>
-          <h2 className="mt-4 text-display-lg text-[#111111]">Case Studies</h2>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-[#666666]">
+          <h2 className="mt-4 text-display-lg text-ink">Case Studies</h2>
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-muted">
             An in-depth look at the architecture, challenges, and impact behind
             the most significant enterprise mobile applications I&apos;ve built.
           </p>
@@ -55,45 +58,45 @@ export default function CaseStudy() {
               {/* Problem & Challenge */}
               <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-24">
                 <motion.div variants={fadeInUp} className="flex flex-col gap-6">
-                  <div className="inline-flex items-center gap-2 self-start rounded-full border border-[#EAEAEA] bg-white px-4 py-1.5">
+                  <div className="inline-flex items-center gap-2 self-start rounded-full border border-line bg-white px-4 py-1.5">
                     <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#666666]">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-muted">
                       The Problem
                     </span>
                   </div>
-                  <h3 className="text-display-sm text-[#111111] break-words">
+                  <h3 className="text-display-sm text-ink break-words">
                     {study.projectName}
                   </h3>
-                  <div className="flex flex-wrap gap-4 sm:gap-6 text-xs sm:text-sm text-[#666666]">
+                  <div className="flex flex-wrap gap-4 sm:gap-6 text-xs sm:text-sm text-muted">
                     <span className="flex items-center gap-1.5">
-                      <span className="font-semibold text-[#111111]">
+                      <span className="font-semibold text-ink">
                         Role:
                       </span>{" "}
                       {study.role}
                     </span>
                     {/* <span className="flex items-center gap-1.5">
-                      <span className="font-semibold text-[#111111]">Duration:</span> {study.duration}
+                      <span className="font-semibold text-ink">Duration:</span> {study.duration}
                     </span> */}
                   </div>
-                  <p className="text-sm sm:text-base leading-relaxed text-[#666666] break-words">
+                  <p className="text-sm sm:text-base leading-relaxed text-muted break-words">
                     {study.problem}
                   </p>
                 </motion.div>
 
                 <motion.div variants={fadeInUp} className="flex flex-col gap-6">
-                  <div className="inline-flex items-center gap-2 self-start rounded-full border border-[#EAEAEA] bg-white px-4 py-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-orange-400" />
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#666666]">
+                  <div className="inline-flex items-center gap-2 self-start rounded-full border border-line bg-white px-4 py-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                    <span className="text-xs font-semibold uppercase tracking-wider text-muted">
                       The Challenge
                     </span>
                   </div>
-                  <p className="text-sm sm:text-base leading-relaxed text-[#666666] break-words">
+                  <p className="text-sm sm:text-base leading-relaxed text-muted break-words">
                     {study.challenge}
                   </p>
 
                   {/* Architecture preview card */}
-                  <div className="rounded-2xl border border-[#EAEAEA] bg-white p-4 sm:p-6">
-                    <div className="mb-3 sm:mb-4 text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-[#999999]">
+                  <div className="rounded-2xl border border-line bg-white p-4 sm:p-6">
+                    <div className="mb-3 sm:mb-4 text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-faint">
                       Architecture Overview
                     </div>
                     <div className="grid gap-1.5 sm:gap-2">
@@ -102,8 +105,8 @@ export default function CaseStudy() {
                           key={i}
                           className="flex items-start gap-2 sm:gap-3"
                         >
-                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 sm:h-4 sm:w-4 flex-shrink-0 text-[#FF6B00]" />
-                          <span className="text-xs sm:text-sm text-[#666666] break-words">
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 sm:h-4 sm:w-4 flex-shrink-0 text-primary" />
+                          <span className="text-xs sm:text-sm text-muted break-words">
                             {item}
                           </span>
                         </div>
@@ -116,13 +119,13 @@ export default function CaseStudy() {
               {/* Solution & Result */}
               <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-24">
                 <motion.div variants={fadeInUp} className="flex flex-col gap-6">
-                  <div className="inline-flex items-center gap-2 self-start rounded-full border border-[#EAEAEA] bg-white px-4 py-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#666666]">
+                  <div className="inline-flex items-center gap-2 self-start rounded-full border border-line bg-white px-4 py-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-teal" />
+                    <span className="text-xs font-semibold uppercase tracking-wider text-muted">
                       The Solution
                     </span>
                   </div>
-                  <p className="text-sm sm:text-base leading-relaxed text-[#666666] break-words">
+                  <p className="text-sm sm:text-base leading-relaxed text-muted break-words">
                     {study.solution}
                   </p>
 
@@ -131,7 +134,7 @@ export default function CaseStudy() {
                     className={`relative overflow-hidden rounded-2xl bg-gradient-to-br ${study.gradient} p-0.5`}
                   >
                     <div className="rounded-2xl bg-white p-4 sm:p-6">
-                      <div className="text-xs font-semibold uppercase tracking-wider text-[#999999] mb-3">
+                      <div className="text-xs font-semibold uppercase tracking-wider text-faint mb-3">
                         Technology Stack
                       </div>
                       <div className="flex flex-wrap gap-1.5 sm:gap-2">
@@ -140,7 +143,7 @@ export default function CaseStudy() {
                           return (
                             <span
                               key={i}
-                              className="rounded-full bg-[#F8F8F8] px-2.5 sm:px-3 py-1 text-[10px] sm:text-xs font-medium text-[#666666]"
+                              className="rounded-full bg-mist px-2.5 sm:px-3 py-1 text-[10px] sm:text-xs font-medium text-muted"
                             >
                               {tech}
                             </span>
@@ -152,9 +155,9 @@ export default function CaseStudy() {
                 </motion.div>
 
                 <motion.div variants={fadeInUp} className="flex flex-col gap-6">
-                  <div className="inline-flex items-center gap-2 self-start rounded-full border border-[#EAEAEA] bg-white px-4 py-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#FF6B00]" />
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#666666]">
+                  <div className="inline-flex items-center gap-2 self-start rounded-full border border-line bg-white px-4 py-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                    <span className="text-xs font-semibold uppercase tracking-wider text-muted">
                       The Result
                     </span>
                   </div>
@@ -165,7 +168,7 @@ export default function CaseStudy() {
                     ).map((paragraph) => (
                       <p
                         key={paragraph}
-                        className="text-sm leading-relaxed text-[#666666] break-words sm:text-base"
+                        className="text-sm leading-relaxed text-muted break-words sm:text-base"
                       >
                         {paragraph}
                       </p>
@@ -180,8 +183,8 @@ export default function CaseStudy() {
                           href={study.storeLinks.playStoreUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label="View Pressensi on Google Play (opens in a new tab)"
-                          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-[#EAEAEA] bg-white px-4 py-2.5 text-sm font-semibold text-[#111111] transition-all duration-300 hover:border-[#111111]/30 hover:bg-[#F8F8F8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00] focus-visible:ring-offset-2 xs:w-auto"
+                          aria-label={`View ${appName(study.projectName)} on Google Play (opens in a new tab)`}
+                          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-line bg-white px-4 py-2.5 text-sm font-semibold text-ink transition-all duration-300 hover:border-ink/30 hover:bg-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 xs:w-auto"
                         >
                           <Play className="h-4 w-4" aria-hidden="true" />
                           View on Google Play
@@ -193,8 +196,8 @@ export default function CaseStudy() {
                           href={study.storeLinks.appStoreUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label="View Pressensi on the App Store (opens in a new tab)"
-                          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-[#EAEAEA] bg-white px-4 py-2.5 text-sm font-semibold text-[#111111] transition-all duration-300 hover:border-[#111111]/30 hover:bg-[#F8F8F8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00] focus-visible:ring-offset-2 xs:w-auto"
+                          aria-label={`View ${appName(study.projectName)} on the App Store (opens in a new tab)`}
+                          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-line bg-white px-4 py-2.5 text-sm font-semibold text-ink transition-all duration-300 hover:border-ink/30 hover:bg-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 xs:w-auto"
                         >
                           <Apple className="h-4 w-4" aria-hidden="true" />
                           View on App Store
@@ -208,16 +211,16 @@ export default function CaseStudy() {
                     {study.metrics.map((metric, i) => (
                       <div
                         key={i}
-                        className="flex min-w-0 flex-col items-center justify-center rounded-xl border border-[#EAEAEA] bg-white p-4 text-center sm:rounded-2xl sm:p-5"
+                        className="flex min-w-0 flex-col items-center justify-center rounded-xl border border-line bg-white p-4 text-center sm:rounded-2xl sm:p-5"
                       >
-                        <span className="break-words text-xl font-bold text-[#111111] lg:text-2xl">
+                        <span className="break-words text-xl font-bold text-ink lg:text-2xl">
                           {metric.value}
                         </span>
-                        <span className="mt-1 break-words text-[11px] font-medium leading-tight text-[#666666]">
+                        <span className="mt-1 break-words text-[11px] font-medium leading-tight text-muted">
                           {metric.label}
                         </span>
                         {metric.caption && (
-                          <span className="mt-1 break-words text-[10px] leading-tight text-[#777777]">
+                          <span className="mt-1 break-words text-[10px] leading-tight text-muted">
                             {metric.caption}
                           </span>
                         )}
@@ -229,7 +232,9 @@ export default function CaseStudy() {
 
               {/* Divider */}
               {studyIndex < caseStudies.length - 1 && (
-                <div className="section-divider pt-16" />
+                <div className="pt-8 lg:pt-16">
+                  <div className="section-divider" />
+                </div>
               )}
             </motion.div>
           ))}
