@@ -8,6 +8,8 @@ export interface Project {
   image: string;
   gradient: string;
   galleryImages?: string[];
+  galleryAlts?: string[];
+  note?: string;
 }
 
 export interface CaseStudyData {
@@ -21,9 +23,12 @@ export interface CaseStudyData {
   architecture: string[];
   result: string | string[];
   metrics: { label: string; value: string; caption?: string }[];
+  note?: string;
   storeLinks?: {
     playStoreUrl?: string;
     appStoreUrl?: string;
+    playStoreLabel?: string;
+    appStoreLabel?: string;
   };
   gradient: string;
 }
@@ -42,13 +47,48 @@ export interface Experience {
   achievements: string[];
 }
 
-export interface Metric {
-  value: string;
-  label: string;
-  suffix?: string;
-}
-
 export const projects: Project[] = [
+  {
+    id: "pressensi",
+    name: "Pressensi",
+    description:
+      "Enterprise attendance platform used by operators and technicians across Indonesia. Selfie-based check-in with geofencing, scheduling, inspection, inventory, and ticketing modules.",
+    impact: "500+ Monthly Active Devices • 77% Latest Version • Android + iOS",
+    note: 'Available as "Pressensi" on Google Play and "My Pressence" on the App Store.',
+    tech: ["Flutter", "REST API", "Geofencing", "Firebase", "Android", "iOS"],
+    color: "#1D5BD8",
+    image: "/projects/pressensi.jpg",
+    gradient: "from-primary-500/10 to-teal-500/5",
+    galleryImages: [
+      "/projects/pressensi/preview-1.jpg",
+      "/projects/pressensi/preview-2.jpg",
+      "/projects/pressensi/preview-3.jpg",
+      "/projects/pressensi/preview-4.jpg",
+      "/projects/pressensi/preview-5.jpg",
+      "/projects/pressensi/preview-6.jpg",
+    ],
+    galleryAlts: [
+      "Pressensi home screen with attendance summary and weekly schedule",
+      "Pressensi ticket list with open tickets",
+      "Pressensi inventory request screen",
+      "Pressensi device inspection form",
+      "Pressensi listing on Google Play",
+      "My Pressence listing on the App Store",
+    ],
+  },
+  {
+    id: "incognify",
+    name: "Incognify Utility",
+    description:
+      "Third-party Android app for connecting, monitoring, and managing compatible Teltonika trackers over Bluetooth Classic, plus live view and recording downloads for 4G dashcams and MDVRs over the device's Wi-Fi. Not an official Teltonika app. Published on Google Play.",
+    impact: "Google Play • GPS trackers + dashcams in one app",
+    tech: ["Flutter", "GetX", "Kotlin", "Bluetooth Classic", "FFmpeg", "WebView"],
+    color: "#1D5BD8",
+    image: "/projects/incognify_utility/feature.jpg",
+    gradient: "from-primary-500/10 to-teal-500/5",
+    galleryImages: ["/projects/incognify_utility/feature.jpg"],
+    galleryAlts: ["Incognify Utility app feature graphic"],
+  },
   {
     id: "itms",
     name: "ITMS",
@@ -67,24 +107,13 @@ export const projects: Project[] = [
       "/projects/itms/preview-5.jpg",
       "/projects/itms/preview-6.jpg",
     ],
-  },
-  {
-    id: "pressensi",
-    name: "Pressensi",
-    description:
-      "Enterprise attendance platform for field operators deployed across Java Island with nationwide expansion in progress. Selfie-based check-in with geofencing, scheduling, inspection, inventory, and ticketing modules.",
-    impact: "331 Active Devices • 69.9% Latest Version • Android + iOS",
-    tech: ["Flutter", "REST API", "Geofencing", "Firebase", "Android", "iOS"],
-    color: "#1D5BD8",
-    image: "/projects/pressensi.jpg",
-    gradient: "from-primary-500/10 to-teal-500/5",
-    galleryImages: [
-      "/projects/pressensi/preview-1.jpg",
-      "/projects/pressensi/preview-2.jpg",
-      "/projects/pressensi/preview-3.jpg",
-      "/projects/pressensi/preview-4.jpg",
-      "/projects/pressensi/preview-5.jpg",
-      "/projects/pressensi/preview-6.jpg",
+    galleryAlts: [
+      "ITMS real-time toilet occupancy display – men's toilet DG.05, Terminal 3 Arrival",
+      "ITMS real-time toilet occupancy display – women's toilet DG.05, Terminal 3 Arrival",
+      "ITMS license activation screen",
+      "ITMS displays installed beside a restroom entrance at Soekarno-Hatta Airport",
+      "ITMS displays on both sides of a restroom entrance at the airport",
+      "ITMS displays mounted at a restroom corridor entrance at the airport",
     ],
   },
   {
@@ -103,6 +132,13 @@ export const projects: Project[] = [
       "/projects/tilikeen/preview-3.jpg",
       "/projects/tilikeen/preview-4.jpg",
       "/projects/tilikeen/preview-5.jpg",
+    ],
+    galleryAlts: [
+      "Tilikeen listing on Google Play",
+      "Tilikeen select room screen",
+      "Tilikeen room display – Pracanda availability and today's schedule",
+      "Tilikeen room display – Aswana with booking QR code and Reserve Now button",
+      "Tilikeen tablet mounted on a meeting room wall",
     ],
   },
   {
@@ -123,60 +159,18 @@ export const projects: Project[] = [
       "/projects/mides/preview-5.jpg",
       "/projects/mides/preview-6.jpg",
     ],
+    galleryAlts: [
+      "M-IDES student dashboard with tasks, attendance schedule, and learning items on a tablet",
+      "M-IDES assignment detail screen",
+      "M-IDES quiz screen with question navigation",
+      "M-IDES video library dashboard",
+      "M-IDES live stream screen with live chat",
+      "M-IDES video editor rendering a project",
+    ],
   },
-  {
-    id: "incognify",
-    name: "Incognify Utility",
-    description:
-      "Android app for monitoring and configuring Teltonika GPS trackers over Bluetooth, plus live view and recording downloads for 4G dashcams and MDVRs over the device's Wi-Fi. Third-party app, not affiliated with Teltonika. Published on Google Play.",
-    impact: "Google Play • GPS trackers + dashcams in one app",
-    tech: ["Flutter", "GetX", "Kotlin", "Bluetooth Classic", "FFmpeg", "WebView"],
-    color: "#1D5BD8",
-    image: "/projects/incognify_utility/feature.jpg",
-    gradient: "from-primary-500/10 to-teal-500/5",
-    galleryImages: ["/projects/incognify_utility/feature.jpg"],
-  },
-];
-
-export const additionalProjects = [
-  "Home Cleaning Service App",
-  "Netflix Clone (TMDB API)",
-  "Study Stream Learning Platform",
-  "Food Recipe Catalog",
-  "Food Ordering Application",
-  "Boarding House Finder",
-  "Laundry App",
-  "Clinic Dr. Viandini",
 ];
 
 export const caseStudies: CaseStudyData[] = [
-  {
-    id: "itms-case",
-    projectName: "ITMS — Airport IoT Monitoring",
-    role: "Mobile Engineer",
-    problem:
-      "Soekarno-Hatta International Airport needed a centralized, real-time monitoring system to track toilet facility conditions across Domestic and International terminals. Manual inspection was slow, inconsistent, and couldn't provide instant operational awareness for 24/7 airport operations.",
-    challenge:
-      "Build a resilient IoT-integrated monitoring platform that runs 24/7 on Android TV devices, communicates with sensor hardware in real-time via WebSocket, supports remote device management at scale, and enforces software licensing to prevent unauthorized usage.",
-    solution:
-      "Developed the complete Android TV application using Flutter and GetX. Integrated IoT sensors via WebSocket for real-time occupancy data synchronization. Implemented Device Owner Mode for full device control, Mobile Device Management (MDM) for remote operations, and a licensing system for access control. Optimized for long-term stability in operational environments.",
-    architecture: [
-      "Flutter with GetX state management",
-      "WebSocket for real-time IoT sensor integration",
-      "Android TV optimized dashboard interface",
-      "Device Owner Mode for kiosk-style control",
-      "MDM: remote update, install, reboot, kiosk mode",
-      "Application licensing system for access control",
-    ],
-    result:
-      "Successfully deployed across Domestic and International terminals at Soekarno-Hatta Airport. The system provides real-time toilet occupancy monitoring, enables remote device management, and maintains 24/7 operational stability — setting a new standard for smart facility management in Indonesian airports.",
-    metrics: [
-      { label: "Deployment", value: "Soekarno-Hatta" },
-      { label: "Platform", value: "Android TV" },
-      { label: "Protocol", value: "WebSocket IoT" },
-    ],
-    gradient: "from-primary-500 to-teal-500",
-  },
   {
     id: "pressensi-case",
     projectName: "Pressensi — Nationwide Attendance",
@@ -195,32 +189,97 @@ export const caseStudies: CaseStudyData[] = [
       "Google Play Store & App Store publishing",
     ],
     result: [
-      "Deployed across Java Island with nationwide expansion in progress and published on both Google Play Store and Apple App Store. On Android, the 23 August 2026 production release reached 100% rollout with 242 release installs and 69.9% latest-version adoption. The latest release currently records a 0.00% crash rate, while monthly active devices increased to 331 (+3%).",
+      "Used by operators and technicians across Indonesia and published on both Google Play Store and Apple App Store. As of December 2026, Google Play shows 500+ monthly active devices.",
       "On iOS, App Store visibility and adoption continue to grow, with 2.54K impressions (+157%), 1.2K product page views (+952%), 60 first-time downloads (+42.9%), 137 redownloads (+427%), and 907 app updates (+430%).",
     ],
     metrics: [
       {
-        label: "Active Devices",
-        value: "331",
-        caption: "+3% · Last 28 days",
+        label: "Monthly Active Devices",
+        value: "500+",
+        caption: "Google Play · Dec 2026",
       },
       {
-        label: "Latest Version",
-        value: "69.9%",
-        caption: "Install Base",
+        label: "Usage",
+        value: "Indonesia",
+        caption: "Operators & technicians",
       },
       {
-        label: "Release Crash",
-        value: "0.00%",
-        caption: "Latest Release",
+        label: "Platforms",
+        value: "2",
+        caption: "Android & iOS",
       },
     ],
+    note: 'Available as "Pressensi" on Google Play and "My Pressence" on the App Store.',
     storeLinks: {
       playStoreUrl:
         "https://play.google.com/store/apps/details?id=com.ads.pressensi",
       appStoreUrl:
         "https://apps.apple.com/id/app/my-pressence/id6753669016",
+      playStoreLabel: "Google Play (Pressensi)",
+      appStoreLabel: "App Store (My Pressence)",
     },
+    gradient: "from-primary-500 to-teal-500",
+  },
+  {
+    id: "incognify-case",
+    projectName: "Incognify Utility: Tracker & Dashcam Toolkit",
+    role: "Mobile Engineer",
+    problem:
+      "Checking a vehicle's Teltonika GPS tracker and its 4G dashcam or MDVR meant switching between two separate vendor tools: one to read tracker status over Bluetooth, another to watch and pull video over Wi-Fi. Our team needed both jobs in a single Android app it could maintain and publish.",
+    challenge:
+      "Both devices had to be driven at the protocol level. The tracker mixes ASCII commands and binary FMBX frames with CRC-16 on one Bluetooth RFCOMM channel, and its data arrives split, merged, or cut across reads. The dashcam side uses XML messages over TCP and raw H.264 frames. Any command that changes a device (configuration, counter reset, reboot) also had to be impossible to send by accident.",
+    solution:
+      "Built the app end to end in Flutter with GetX, with a Kotlin bridge for Bluetooth Classic. A stream decoder separates ASCII lines from binary frames, checks CRC-16, and parses TLV fields, keeping unknown fields as raw data instead of guessing their meaning. A handshake state machine handles timeouts and auto-reconnect. Reads run automatically; every write, reset, and reboot needs operator confirmation and passes a server-domain guard first. On the dashcam side, a TCP client drives the MDVR, live video is relayed to a local player, and recordings download in a background isolate, convert to MP4 with FFmpeg, and save to the gallery.",
+    architecture: [
+      "Flutter with GetX, layered into app, data, domain, and core",
+      "Kotlin platform channels for Bluetooth Classic RFCOMM (SPP)",
+      "CRC-16 checked FMBX frames and TLV parsing",
+      "XML over TCP for MDVR control and H.264 live relay",
+      "FFmpeg conversion of downloaded recordings to MP4",
+      "WebView for the device's own web UI in 6 languages",
+    ],
+    result: [
+      "Published on Google Play as Incognify Utility, a third-party Android app that is not an official Teltonika app. On a physical FMB130 tracker, the app completes the full handshake, reads the server configuration, shows device info, and resets GPRS counters, each confirmed on hardware.",
+      "54 test files cover the protocol parsers, CRC framing, reset-counter edge cases (split frames, timeouts, disconnects), and the dashcam flows, which run against a fake device over real sockets.",
+    ],
+    metrics: [
+      { label: "I/O fields", value: "121", caption: "Per device & firmware" },
+      { label: "Languages", value: "6", caption: "Synced with device web UI" },
+      { label: "Test files", value: "54", caption: "Protocol, UI, fake device" },
+    ],
+    storeLinks: {
+      playStoreUrl:
+        "https://play.google.com/store/apps/details?id=com.ayodya.teltonika",
+    },
+    gradient: "from-primary-500 to-teal-500",
+  },
+  {
+    id: "itms-case",
+    projectName: "ITMS — Airport IoT Monitoring",
+    role: "Mobile Engineer",
+    problem:
+      "Soekarno-Hatta International Airport needed a centralized, real-time monitoring system to track toilet facility conditions across Domestic and International terminals. Manual inspection was slow, inconsistent, and couldn't provide instant operational awareness for 24/7 airport operations.",
+    challenge:
+      "Build a resilient IoT-integrated monitoring platform that runs 24/7 on Android TV devices, communicates with sensor hardware in real-time via WebSocket, supports remote device management at scale, and enforces software licensing to prevent unauthorized usage.",
+    solution:
+      "Developed the complete Android TV application using Flutter and GetX. Integrated IoT sensors via WebSocket for real-time occupancy data synchronization. Implemented Device Owner Mode for full device control, Mobile Device Management (MDM) for remote operations, and a licensing system for access control. Optimized for long-term stability in operational environments.",
+    architecture: [
+      "Flutter with GetX state management",
+      "WebSocket for real-time IoT sensor integration",
+      "Android TV optimized dashboard interface",
+      "Device Owner Mode for kiosk-style control",
+      "MDM: remote update, install, reboot, kiosk mode",
+      "Application licensing system for access control",
+    ],
+    result: [
+      "Successfully deployed across Domestic and International terminals at Soekarno-Hatta Airport. The system provides real-time toilet occupancy monitoring, enables remote device management, and maintains 24/7 operational stability — setting a new standard for smart facility management in Indonesian airports.",
+      "Running 24/7 on 4 operational displays at Soekarno-Hatta Airport — 2 in the Domestic terminal and 2 in the International terminal.",
+    ],
+    metrics: [
+      { label: "Deployment", value: "Soekarno-Hatta" },
+      { label: "Platform", value: "Android TV" },
+      { label: "Protocol", value: "WebSocket IoT" },
+    ],
     gradient: "from-primary-500 to-teal-500",
   },
   {
@@ -248,6 +307,10 @@ export const caseStudies: CaseStudyData[] = [
       { label: "Location", value: "Sarinah" },
       { label: "Store", value: "Play Store" },
     ],
+    storeLinks: {
+      playStoreUrl:
+        "https://play.google.com/store/apps/details?id=com.ayodya.tilikeen",
+    },
     gradient: "from-primary-500 to-teal-500",
   },
   {
@@ -276,39 +339,6 @@ export const caseStudies: CaseStudyData[] = [
       { label: "Device", value: "51" },
     ],
     gradient: "from-primary-600 to-primary-400",
-  },
-  {
-    id: "incognify-case",
-    projectName: "Incognify Utility: Tracker & Dashcam Toolkit",
-    role: "Mobile Engineer",
-    problem:
-      "Checking a vehicle's Teltonika GPS tracker and its 4G dashcam or MDVR meant switching between two separate vendor tools: one to read tracker status over Bluetooth, another to watch and pull video over Wi-Fi. Our team needed both jobs in a single Android app it could maintain and publish.",
-    challenge:
-      "Both devices had to be driven at the protocol level. The tracker mixes ASCII commands and binary FMBX frames with CRC-16 on one Bluetooth RFCOMM channel, and its data arrives split, merged, or cut across reads. The dashcam side uses XML messages over TCP and raw H.264 frames. Any command that changes a device (configuration, counter reset, reboot) also had to be impossible to send by accident.",
-    solution:
-      "Built the app end to end in Flutter with GetX, with a Kotlin bridge for Bluetooth Classic. A stream decoder separates ASCII lines from binary frames, checks CRC-16, and parses TLV fields, keeping unknown fields as raw data instead of guessing their meaning. A handshake state machine handles timeouts and auto-reconnect. Reads run automatically; every write, reset, and reboot needs operator confirmation and passes a server-domain guard first. On the dashcam side, a TCP client drives the MDVR, live video is relayed to a local player, and recordings download in a background isolate, convert to MP4 with FFmpeg, and save to the gallery.",
-    architecture: [
-      "Flutter with GetX, layered into app, data, domain, and core",
-      "Kotlin platform channels for Bluetooth Classic RFCOMM (SPP)",
-      "CRC-16 checked FMBX frames and TLV parsing",
-      "XML over TCP for MDVR control and H.264 live relay",
-      "FFmpeg conversion of downloaded recordings to MP4",
-      "WebView for the device's own web UI in 6 languages",
-    ],
-    result: [
-      "Published on Google Play as Incognify Utility. On a physical FMB130 tracker, the app completes the full handshake, reads the server configuration, shows device info, and resets GPRS counters, each confirmed on hardware.",
-      "54 test files cover the protocol parsers, CRC framing, reset-counter edge cases (split frames, timeouts, disconnects), and the dashcam flows, which run against a fake device over real sockets.",
-    ],
-    metrics: [
-      { label: "I/O fields", value: "121", caption: "Per device & firmware" },
-      { label: "Languages", value: "6", caption: "Synced with device web UI" },
-      { label: "Test files", value: "54", caption: "Protocol, UI, fake device" },
-    ],
-    storeLinks: {
-      playStoreUrl:
-        "https://play.google.com/store/apps/details?id=com.ayodya.teltonika",
-    },
-    gradient: "from-primary-500 to-teal-500",
   },
 ];
 
@@ -362,50 +392,56 @@ export const experiences: Experience[] = [
     company: "PT Ayodya Dialog Semesta",
     period: "Oct 2024 — Present",
     description:
-      "Leading end-to-end mobile application development. Designing scalable architectures and building enterprise mobile applications using Flutter.",
+      "Building and shipping enterprise mobile applications end to end using Flutter.",
     achievements: [
-      "Lead end-to-end mobile application development lifecycle",
-      "Design scalable application architectures",
-      "Develop enterprise mobile applications using Flutter",
-      "Implement responsive and intuitive user experiences",
-      "Conduct code review and technical mentoring",
-      "Optimize application performance and maintainability",
-      "Prepare technical documentation and development guidelines",
+      "Developed client production apps end-to-end (including ITMS, Pressensi, and Tilikeen) — from planning and architecture to integration and release.",
+      "Built an Android TV monitoring app running 24/7 on 4 operational displays at Soekarno-Hatta Airport (2 Domestic, 2 International terminals).",
+      "Shipped Pressensi to Google Play and the App Store — 500+ monthly active devices as of December 2026, with a 0.00% crash rate on the latest release.",
+      "Applied Clean Architecture and feature-based MVVM to keep codebases modular and maintainable.",
+      "Provided technical direction and code reviews for freelance developers to maintain code quality standards.",
+      "Ran initial testing before QA handoff and wrote technical documentation and user guides for operations and maintenance.",
     ],
   },
   {
-    role: "Freelance Mobile Developer",
-    company: "Independent",
+    role: "Mobile Application Developer",
+    company: "Freelance",
     period: "Dec 2023 — 2024",
     description:
-      "Delivered multiple custom mobile applications for various clients. Managed full development lifecycle from planning to deployment.",
+      "Built custom mobile applications for local service businesses.",
     achievements: [
-      "Delivered multiple custom mobile applications",
-      "Managed full development lifecycle from planning to deployment",
-      "Designed and implemented responsive user interfaces",
-      "Performed maintenance and performance optimization",
-      "Produced technical and user documentation",
-    ],
-  },
-  {
-    role: "Campers Internship",
-    company: "PT AMPU Creative Studio",
-    period: "Sep 2023 — May 2024",
-    description:
-      "Creative production internship focused on multimedia content for commercial and campus events.",
-    achievements: [
-      "Photo and video production for commercial and campus events",
-      "Camera setup and equipment preparation",
-      "Collaboration with creative teams for multimedia projects",
+      "Built client mobile apps from scratch with Flutter for local service businesses.",
+      "Translated client requirements (User Requirement Specifications) into UI designs and app features.",
+      "Integrated Firebase, REST APIs, and WhatsApp for operations and customer communication.",
+      "Managed the full cycle from planning and testing to handover and documentation.",
     ],
   },
 ];
 
-export const metrics: Metric[] = [
-  { value: "12+", label: "Mobile Apps Built" },
-  { value: "249+", label: "Total Devices" },
-  { value: "331", label: "Monthly Active Devices" },
-  { value: "Play Store + App Store", label: "Published On" },
+export const stackHighlights: { name: string; icon: string }[] = [
+  { name: "Flutter", icon: "Smartphone" },
+  { name: "Dart", icon: "Target" },
+  { name: "Android", icon: "Bot" },
+  { name: "iOS", icon: "Apple" },
+  { name: "Android TV", icon: "Tv" },
+  { name: "Kotlin", icon: "Code" },
+  { name: "Clean Architecture", icon: "Layers" },
+  { name: "MVVM", icon: "Boxes" },
+  { name: "GetX", icon: "Zap" },
+  { name: "REST API", icon: "Webhook" },
+  { name: "WebSocket", icon: "Radio" },
+  { name: "Socket.IO", icon: "Plug" },
+  { name: "Firebase", icon: "Flame" },
+  { name: "Bluetooth Classic", icon: "Bluetooth" },
+  { name: "Geofencing", icon: "MapPin" },
+  { name: "IoT", icon: "Cpu" },
+  { name: "FFmpeg", icon: "Film" },
+  { name: "Google Play", icon: "Play" },
+  { name: "App Store", icon: "Store" },
+  { name: "MDM", icon: "ShieldCheck" },
+  { name: "Device Owner Mode", icon: "Lock" },
+  { name: "Figma to Flutter", icon: "Figma" },
+  { name: "AI-Assisted Dev", icon: "Sparkles" },
+  { name: "Agentic Workflow", icon: "Workflow" },
 ];
 
 export const contactInfo = {

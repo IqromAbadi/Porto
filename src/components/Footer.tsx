@@ -1,9 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const { t } = useLanguage();
 
   return (
     <footer className="relative border-t border-line/70">
@@ -11,7 +13,7 @@ export default function Footer() {
         <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
           {/* Logo */}
           <motion.a
-            href="#"
+            href="#top"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
@@ -40,7 +42,7 @@ export default function Footer() {
             viewport={{ once: true }}
             className="text-sm text-faint"
           >
-            &copy; {currentYear} Iqrom Abadi. All rights reserved.
+            &copy; {currentYear} Iqrom Abadi. {t.footer.rights}
           </motion.p>
         </div>
       </div>

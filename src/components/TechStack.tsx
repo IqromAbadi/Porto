@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { techCategories } from "@/data/portfolio";
+import { useContent } from "@/i18n/useContent";
+import { useLanguage } from "@/i18n/LanguageProvider";
 import { Smartphone, Layers, Cloud, Cpu } from "lucide-react";
 
 const iconComponents: Record<
@@ -40,9 +41,11 @@ const itemVariants = {
 
 export default function TechStack() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { techCategories } = useContent();
+  const { t } = useLanguage();
 
   return (
-    <section id="tech-stack" className="relative py-32 lg:py-40">
+    <section id="tech-stack" className="relative border-y border-white/70 bg-white/40 py-32 lg:py-40">
       <div className="mx-auto max-w-screen-2xl px-6 lg:px-12">
         {/* Section Header */}
         <motion.div
@@ -53,10 +56,10 @@ export default function TechStack() {
           className="mb-20"
         >
           <span className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
-            Expertise
+            {t.techStack.eyebrow}
           </span>
           <h2 className="mt-4 text-display-lg text-ink">
-            Technology Stack
+            {t.techStack.title}
           </h2>
         </motion.div>
 
@@ -100,7 +103,7 @@ export default function TechStack() {
                           className={`h-1.5 w-1.5 rounded-full ${levelColors[item.level]}`}
                         />
                         <span className="text-[10px] font-medium uppercase tracking-wider text-faint">
-                          {item.level}
+                          {t.techStack.levels[item.level]}
                         </span>
                       </div>
                     </div>
@@ -119,8 +122,7 @@ export default function TechStack() {
           className="mt-16 text-center"
         >
           <p className="text-sm text-faint">
-            Built with Clean Architecture principles for maintainable, scalable
-            enterprise applications
+            {t.techStack.quote}
           </p>
         </motion.div>
       </div>

@@ -3,11 +3,13 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLanguage } from "@/i18n/LanguageProvider";
 import { ChevronLeft, ChevronRight, X, ImageIcon } from "lucide-react";
 
 interface ProjectGalleryPreviewProps {
   images: string[];
   projectName: string;
+  alts?: string[];
 }
 
 function getGalleryGridClass(total: number) {
@@ -30,12 +32,6 @@ function getGalleryTileClass(total: number) {
   }
 
   return "aspect-[4/3] w-[calc((100%-0.75rem)/3)] sm:w-[calc((100%-1rem)/3)]";
-}
-
-function screensLabel(total: number, action: string) {
-  return total === 1
-    ? `${action} to enlarge.`
-    : `${total} screens. ${action} to enlarge.`;
 }
 
 function GalleryImageTile({
@@ -79,6 +75,8 @@ function GalleryNavigation({
   canPrev: boolean;
   canNext: boolean;
 }) {
+  const { t } = useLanguage();
+
   return (
     <>
       {canPrev && (
@@ -87,7 +85,7 @@ function GalleryNavigation({
             e.stopPropagation();
             onPrev();
           }}
-          aria-label="Previous image"
+          aria-label={t.gallery.previous}
           className="fixed left-3 top-1/2 z-[60] flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-white/80 shadow-lg shadow-ink/10 backdrop-blur-md transition-all hover:scale-105 hover:bg-white sm:left-6"
         >
           <ChevronLeft className="h-5 w-5 text-ink" />
@@ -100,7 +98,7 @@ function GalleryNavigation({
             e.stopPropagation();
             onNext();
           }}
-          aria-label="Next image"
+          aria-label={t.gallery.next}
           className="fixed right-3 top-1/2 z-[60] flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-white/80 shadow-lg shadow-ink/10 backdrop-blur-md transition-all hover:scale-105 hover:bg-white sm:right-6"
         >
           <ChevronRight className="h-5 w-5 text-ink" />
@@ -113,7 +111,11 @@ function GalleryNavigation({
 export default function ProjectGalleryPreview({
   images,
   projectName,
+  alts,
 }: ProjectGalleryPreviewProps) {
+  const { t } = useLanguage();
+  const altFor = (i: number) =>
+    alts?.[i] ?? t.gallery.defaultAlt(projectName, i + 1);
   const displayImages = images.length > 0 ? images.slice(0, 6) : [];
   const total = displayImages.length;
 
@@ -183,7 +185,7 @@ export default function ProjectGalleryPreview({
   if (total === 0) {
     return (
       <div className="relative flex aspect-[4/3] w-full items-center justify-center rounded-xl border border-line bg-mist sm:rounded-[1.5rem] lg:rounded-[2rem]">
-        <span className="text-sm text-faint">No previews</span>
+        <span className="text-sm text-faint">{t.gallery.noPreviews}</span>
       </div>
     );
   }
@@ -201,7 +203,7 @@ export default function ProjectGalleryPreview({
           onClick={closePreview}
           role="dialog"
           aria-modal="true"
-          aria-label={`${projectName} preview`}
+          aria-label={t.gallery.previewOf(projectName)}
         >
           <motion.figure
             initial={{ opacity: 0, scale: 0.96 }}
@@ -215,7 +217,7 @@ export default function ProjectGalleryPreview({
               <div className="absolute inset-0 flex flex-col items-center justify-center text-faint/40">
                 <ImageIcon className="mb-2 h-12 w-12 opacity-40 sm:h-16 sm:w-16" />
                 <span className="text-xs text-faint sm:text-sm">
-                  {projectName}, {activeIndex + 1} of {total}
+                  {t.gallery.counter(projectName, activeIndex + 1, total)}
                 </span>
               </div>
 
@@ -228,7 +230,7 @@ export default function ProjectGalleryPreview({
               <img
                 key={activeIndex}
                 src={displayImages[activeIndex]}
-                alt={`${projectName} preview ${activeIndex + 1}`}
+                alt={altFor(activeIndex)}
                 className="relative z-10 block h-auto max-h-[calc(100dvh-9rem)] w-auto max-w-[calc(100vw-3rem)] object-contain sm:max-w-[calc(100vw-12rem)]"
                 onError={(e) => {
                   e.currentTarget.style.display = "none";
@@ -239,7 +241,7 @@ export default function ProjectGalleryPreview({
                 type="button"
                 onClick={closePreview}
                 className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/80 bg-white/80 text-ink shadow-md backdrop-blur-md transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                aria-label="Close preview"
+                aria-label={t.gallery.closePreview}
               >
                 <X className="h-4 w-4" />
               </button>
@@ -291,11 +293,11 @@ export default function ProjectGalleryPreview({
                     ? "scale-[1.03] ring-2 ring-primary ring-offset-1"
                     : "hover:scale-[1.02]"
                 }`}
-                aria-label={`Open ${projectName} preview ${i + 1}`}
+                aria-label={t.gallery.open(projectName, i + 1)}
               >
                 <GalleryImageTile
                   src={src}
-                  alt={`${projectName} preview ${i + 1}`}
+                  alt={altFor(i)}
                   className="absolute inset-0 h-full w-full"
                 />
               </button>
@@ -304,7 +306,7 @@ export default function ProjectGalleryPreview({
         </div>
 
         <p className="mt-2 text-center text-[10px] font-medium text-faint sm:mt-3 sm:text-xs">
-          {screensLabel(total, "Click")}
+          {t.gallery.screens(total)}
         </p>
       </div>
 
@@ -323,11 +325,11 @@ export default function ProjectGalleryPreview({
                 className={`relative ${getGalleryTileClass(
                   total,
                 )} cursor-pointer overflow-hidden rounded-xl bg-mist transition-transform duration-150 active:scale-95`}
-                aria-label={`Open ${projectName} preview ${i + 1}`}
+                aria-label={t.gallery.open(projectName, i + 1)}
               >
                 <GalleryImageTile
                   src={src}
-                  alt={`${projectName} preview ${i + 1}`}
+                  alt={altFor(i)}
                   className="absolute inset-0 h-full w-full"
                 />
               </button>
@@ -336,7 +338,7 @@ export default function ProjectGalleryPreview({
         </div>
 
         <p className="mt-2 text-center text-[10px] font-medium text-faint">
-          {screensLabel(total, "Tap")}
+          {t.gallery.screens(total)}
         </p>
       </div>
 
@@ -368,7 +370,7 @@ export default function ProjectGalleryPreview({
                     type="button"
                     onClick={() => setModalOpen(false)}
                     className="flex h-11 w-11 items-center justify-center rounded-full border border-white/80 bg-white/80 shadow-md backdrop-blur-md transition-colors hover:bg-white"
-                    aria-label="Close gallery"
+                    aria-label={t.gallery.closeGallery}
                   >
                     <X className="h-5 w-5 text-ink" />
                   </button>
@@ -382,7 +384,7 @@ export default function ProjectGalleryPreview({
                     <motion.img
                       key={modalIndex}
                       src={displayImages[modalIndex]}
-                      alt={`${projectName} preview ${modalIndex + 1}`}
+                      alt={altFor(modalIndex)}
                       initial={{ opacity: 0, scale: 0.96 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.96 }}
@@ -399,7 +401,7 @@ export default function ProjectGalleryPreview({
                       <button
                         type="button"
                         onClick={goPrev}
-                        aria-label="Previous image"
+                        aria-label={t.gallery.previous}
                         className="flex h-11 w-11 items-center justify-center rounded-full border border-white/80 bg-white/80 shadow-md backdrop-blur-md transition-all active:scale-95"
                       >
                         <ChevronLeft className="h-5 w-5 text-ink" />
@@ -412,7 +414,7 @@ export default function ProjectGalleryPreview({
                       <button
                         type="button"
                         onClick={goNext}
-                        aria-label="Next image"
+                        aria-label={t.gallery.next}
                         className="flex h-11 w-11 items-center justify-center rounded-full border border-white/80 bg-white/80 shadow-md backdrop-blur-md transition-all active:scale-95"
                       >
                         <ChevronRight className="h-5 w-5 text-ink" />
@@ -433,7 +435,7 @@ export default function ProjectGalleryPreview({
                       className={`h-1.5 rounded-full transition-all duration-300 ${
                         i === modalIndex ? "w-6 bg-primary" : "w-1.5 bg-ink/20"
                       }`}
-                      aria-label={`Go to image ${i + 1}`}
+                      aria-label={t.gallery.goTo(i + 1)}
                     />
                   ))}
                 </div>

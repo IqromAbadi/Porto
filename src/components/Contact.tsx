@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { useLanguage } from "@/i18n/LanguageProvider";
 import { contactInfo } from "@/data/portfolio";
 import {
   Mail,
@@ -10,9 +11,10 @@ import {
   MessageCircle,
   ArrowUpRight,
   Send,
+  Download,
 } from "lucide-react";
 
-const contactMethods = [
+const getContactMethods = (linkedinValue: string) => [
   {
     icon: Mail,
     label: "Email",
@@ -24,7 +26,7 @@ const contactMethods = [
   {
     icon: Linkedin,
     label: "LinkedIn",
-    value: "Connect with me",
+    value: linkedinValue,
     href: contactInfo.linkedin,
     color: "group-hover:text-[#0A66C2] group-hover:border-[#0A66C2]",
     bg: "group-hover:bg-blue-50",
@@ -49,6 +51,8 @@ const contactMethods = [
 
 export default function Contact() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { t } = useLanguage();
+  const contactMethods = getContactMethods(t.contact.linkedinValue);
 
   return (
     <section id="contact" className="relative py-32 lg:py-40">
@@ -63,31 +67,39 @@ export default function Contact() {
             className="flex flex-col justify-center"
           >
             <span className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
-              Contact
+              {t.contact.eyebrow}
             </span>
             <h2 className="mt-6 text-display-lg text-ink leading-[1.05]">
-              Let&apos;s Build
+              {t.contact.headline[0]}
               <br />
-              Great Mobile
+              {t.contact.headline[1]}
               <br />
-              <span className="text-primary">Products</span>
+              <span className="text-primary">{t.contact.headline[2]}</span>
               <br />
-              Together
+              {t.contact.headline[3]}
             </h2>
             <p className="mt-8 max-w-md text-base leading-relaxed text-muted">
-              Interested in building scalable mobile applications or
-              collaborating on your next product? I&apos;d love to hear from
-              you.
+              {t.contact.intro}
             </p>
 
             {/* Quick CTA */}
-            <a
-              href={`mailto:${contactInfo.email}`}
-              className="mt-8 inline-flex items-center gap-3 self-start rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition-all duration-300 hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 group"
-            >
-              <Send className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              Send Email
-            </a>
+            <div className="mt-8 flex flex-wrap gap-3 self-start">
+              <a
+                href={`mailto:${contactInfo.email}`}
+                className="inline-flex items-center gap-3 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition-all duration-300 hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 group"
+              >
+                <Send className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                {t.contact.sendEmail}
+              </a>
+              <a
+                href="/cv-iqrom-abadi.pdf"
+                download
+                className="glass group inline-flex min-h-12 items-center justify-center gap-3 rounded-full px-7 py-3 text-sm font-semibold text-ink transition-colors duration-300 hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              >
+                {t.contact.downloadCv}
+                <Download className="h-4 w-4 text-muted transition-transform duration-300 group-hover:translate-y-0.5" />
+              </a>
+            </div>
           </motion.div>
 
           {/* Right - Contact Cards */}

@@ -3,18 +3,22 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/i18n/LanguageProvider";
+import LanguageToggle from "./LanguageToggle";
 
-const navLinks = [
-  { href: "#projects", label: "Work" },
-  { href: "#case-studies", label: "Case Studies" },
-  { href: "#tech-stack", label: "Stack" },
-  { href: "#experience", label: "Experience" },
-  { href: "#contact", label: "Contact" },
-];
+const navHrefs = [
+  { href: "#projects", key: "work" },
+  { href: "#case-studies", key: "caseStudies" },
+  { href: "#experience", key: "experience" },
+  { href: "#tech-stack", key: "stack" },
+  { href: "#contact", key: "contact" },
+] as const;
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { t } = useLanguage();
+  const navLinks = navHrefs.map((l) => ({ href: l.href, label: t.nav[l.key] }));
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -36,7 +40,7 @@ export default function Navbar() {
         <nav className="mx-auto flex max-w-screen-2xl items-center justify-between px-6 lg:px-12">
           {/* Logo */}
           <a
-            href="#"
+            href="#top"
             className="text-lg font-bold tracking-tight text-ink transition-colors hover:text-primary"
           >
             Iqrom<span className="text-accent">.</span>
@@ -55,11 +59,14 @@ export default function Navbar() {
             ))}
           </div>
 
+          <div className="flex items-center gap-2">
+          <LanguageToggle />
+
           {/* Mobile menu button */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-primary/5 md:hidden"
-            aria-label="Toggle menu"
+            aria-label={t.nav.menu}
           >
             <div className="flex flex-col gap-1.5">
               <motion.span
@@ -80,6 +87,7 @@ export default function Navbar() {
               />
             </div>
           </button>
+          </div>
         </nav>
       </motion.header>
 

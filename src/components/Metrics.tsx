@@ -2,31 +2,88 @@
 
 import { motion } from "framer-motion";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { metrics } from "@/data/portfolio";
+import { useContent } from "@/i18n/useContent";
+import { useLanguage } from "@/i18n/LanguageProvider";
+import {
+  Apple,
+  Bluetooth,
+  Bot,
+  Boxes,
+  Code,
+  Cpu,
+  Figma,
+  Film,
+  Flame,
+  Layers,
+  Lock,
+  MapPin,
+  Play,
+  Plug,
+  Radio,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+  Store,
+  Target,
+  Tv,
+  Webhook,
+  Workflow,
+  Zap,
+} from "lucide-react";
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
-  },
+const icons: Record<string, React.ComponentType<{ className?: string }>> = {
+  Apple,
+  Bluetooth,
+  Bot,
+  Boxes,
+  Code,
+  Cpu,
+  Figma,
+  Film,
+  Flame,
+  Layers,
+  Lock,
+  MapPin,
+  Play,
+  Plug,
+  Radio,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+  Store,
+  Target,
+  Tv,
+  Webhook,
+  Workflow,
+  Zap,
 };
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 30, scale: 0.95 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
-  },
-};
+function StackTile({ name, icon }: { name: string; icon: string }) {
+  const Icon = icons[icon];
+  return (
+    <div className="group flex w-24 shrink-0 flex-col items-center px-1 text-center sm:w-28">
+      <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-white transition-colors group-hover:border-primary-300/50 group-hover:text-primary-300 sm:h-14 sm:w-14">
+        <Icon className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
+      </span>
+      <span className="mt-3 text-xs font-medium leading-snug text-white/60 transition-colors group-hover:text-white/80 sm:text-sm">
+        {name}
+      </span>
+    </div>
+  );
+}
 
 export default function Metrics() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { stackHighlights } = useContent();
+  const { t } = useLanguage();
+  const half = Math.ceil(stackHighlights.length / 2);
+  const rows = [
+    { items: stackHighlights.slice(0, half), direction: "right" as const },
+    { items: stackHighlights.slice(half), direction: "left" as const },
+  ];
 
   return (
-    <section className="relative bg-ink py-32 lg:py-40 overflow-hidden">
+    <section className="relative overflow-hidden bg-ink py-14 sm:py-16 lg:py-20">
       {/* Background color fields */}
       <div className="pointer-events-none absolute inset-0">
         {/* Blue and teal fields give the glass panel something to blur */}
@@ -40,48 +97,41 @@ export default function Metrics() {
           initial={{ opacity: 0, y: 30 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-16 text-center"
+          className="mb-6 text-center sm:mb-8"
         >
           <span className="text-sm font-semibold uppercase tracking-[0.2em] text-primary-300">
-            Impact by the Numbers
+            {t.stack.title}
           </span>
         </motion.div>
 
+        {/* Two marquee rows: top drifts right, bottom drifts left. */}
         <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate={isVisible ? "visible" : "hidden"}
-          className="glass-dark grid grid-cols-2 gap-8 rounded-3xl px-6 py-10 sm:px-10 lg:grid-cols-4 lg:gap-12 lg:py-14"
+          initial={{ opacity: 0, y: 30 }}
+          animate={isVisible ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="glass-dark flex flex-col gap-6 overflow-hidden rounded-2xl py-6 sm:rounded-3xl sm:py-8"
         >
-          {metrics.map((metric) => (
-            <motion.div
-              key={metric.label}
-              variants={itemVariants}
-              className="group flex flex-col items-center text-center"
-            >
-              <span
-                className={`break-words text-white transition-colors group-hover:text-primary-300 ${
-                  metric.value.length > 6
-                    ? "text-xl font-bold leading-tight tracking-tight sm:text-2xl lg:text-3xl"
-                    : "text-display-xl"
+          {rows.map((row, rowIndex) => (
+            <div key={rowIndex} className="marquee-row">
+              <div
+                className={`marquee-track ${
+                  row.direction === "right"
+                    ? "animate-marquee-right"
+                    : "animate-marquee-left"
                 }`}
               >
-                {metric.value}
-              </span>
-              <span className="mt-3 text-sm font-medium text-white/60 transition-colors group-hover:text-white/80">
-                {metric.label}
-              </span>
-            </motion.div>
+                {row.items.map((item) => (
+                  <StackTile key={item.name} {...item} />
+                ))}
+                <div className="contents" aria-hidden="true">
+                  {row.items.map((item) => (
+                    <StackTile key={`dup-${item.name}`} {...item} />
+                  ))}
+                </div>
+              </div>
+            </div>
           ))}
         </motion.div>
-
-        {/* Bottom accent line */}
-        <motion.div
-          initial={{ scaleX: 0 }}
-          animate={isVisible ? { scaleX: 1 } : {}}
-          transition={{ duration: 1, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="mx-auto mt-20 h-px w-24 bg-gradient-to-r from-transparent via-primary-400/50 to-transparent"
-        />
       </div>
     </section>
   );

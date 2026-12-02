@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { experiences } from "@/data/portfolio";
+import { useContent } from "@/i18n/useContent";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 const itemVariants = {
   hidden: { opacity: 0, x: -30 },
@@ -15,9 +16,11 @@ const itemVariants = {
 
 export default function Experience() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.05 });
+  const { experiences } = useContent();
+  const { t } = useLanguage();
 
   return (
-    <section id="experience" className="relative border-y border-white/70 bg-white/40 py-32 lg:py-40">
+    <section id="experience" className="relative py-32 lg:py-40">
       <div className="mx-auto max-w-screen-2xl px-6 lg:px-12">
         {/* Section Header */}
         <motion.div
@@ -28,9 +31,9 @@ export default function Experience() {
           className="mb-20"
         >
           <span className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
-            Career
+            {t.experience.eyebrow}
           </span>
-          <h2 className="mt-4 text-display-lg text-ink">Experience</h2>
+          <h2 className="mt-4 text-display-lg text-ink">{t.experience.title}</h2>
         </motion.div>
 
         {/* Timeline */}

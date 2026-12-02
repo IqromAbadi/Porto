@@ -3,7 +3,8 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { projects, additionalProjects } from "@/data/portfolio";
+import { useContent } from "@/i18n/useContent";
+import { useLanguage } from "@/i18n/LanguageProvider";
 import ProjectGalleryPreview from "./ProjectGalleryPreview";
 
 const containerVariants = {
@@ -25,6 +26,8 @@ const itemVariants = {
 
 export default function FeaturedProjects() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { projects } = useContent();
+  const { t } = useLanguage();
 
   return (
     <section id="projects" className="relative py-32 lg:py-40">
@@ -38,10 +41,10 @@ export default function FeaturedProjects() {
           className="mb-20"
         >
           <span className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
-            Portfolio
+            {t.projects.eyebrow}
           </span>
           <h2 className="mt-4 text-display-lg text-ink">
-            Selected Works
+            {t.projects.title}
           </h2>
         </motion.div>
 
@@ -65,6 +68,7 @@ export default function FeaturedProjects() {
                     <ProjectGalleryPreview
                       images={project.galleryImages || [project.image]}
                       projectName={project.name}
+                      alts={project.galleryAlts}
                     />
                   </div>
 
@@ -74,6 +78,11 @@ export default function FeaturedProjects() {
                       <h3 className="text-display-sm text-ink">
                         {project.name}
                       </h3>
+                      {project.note && (
+                        <p className="mt-2 max-w-md text-xs sm:text-sm text-faint break-words">
+                          {project.note}
+                        </p>
+                      )}
                       <p className="mt-3 lg:mt-4 max-w-md text-sm sm:text-base leading-relaxed text-muted break-words">
                         {project.description}
                       </p>
@@ -98,7 +107,7 @@ export default function FeaturedProjects() {
                       </div>
                       <div className="min-w-0">
                         <div className="text-[10px] sm:text-xs text-muted">
-                          Impact
+                          {t.projects.impact}
                         </div>
                         <div className="text-xs sm:text-sm font-semibold leading-snug text-ink break-words">
                           {project.impact}
@@ -111,30 +120,6 @@ export default function FeaturedProjects() {
               </motion.div>
             );
           })}
-        </motion.div>
-
-        {/* Additional Projects */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-20"
-        >
-          <h3 className="mb-8 text-lg font-semibold text-ink">
-            More Projects
-          </h3>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {additionalProjects.map((name, i) => (
-              <div
-                key={i}
-                className="rounded-xl sm:rounded-2xl border border-white/70 bg-white/60 px-4 sm:px-5 py-3 sm:py-4 transition-colors duration-300 hover:border-primary/30"
-              >
-                <span className="text-xs sm:text-sm font-medium text-muted break-words">
-                  {name}
-                </span>
-              </div>
-            ))}
-          </div>
         </motion.div>
       </div>
     </section>

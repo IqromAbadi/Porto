@@ -1,10 +1,14 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { LanguageProvider } from '@/i18n/LanguageProvider';
+
+const TITLE = 'Iqrom Abadi — Mobile Engineer | Building Scalable Mobile Products';
+const DESCRIPTION =
+  'Mobile Engineer specializing in Flutter, Clean Architecture, Real-Time Systems, and Enterprise Mobile Applications. Building scalable mobile products for Android and iOS.';
 
 export const metadata: Metadata = {
-  title: 'Iqrom Abadi — Mobile Engineer | Building Scalable Mobile Products',
-  description:
-    'Mobile Engineer specializing in Flutter, Clean Architecture, Real-Time Systems, and Enterprise Mobile Applications. Building scalable mobile products for Android and iOS.',
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
     'Mobile Engineer',
     'Flutter Developer',
@@ -17,10 +21,15 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Iqrom Abadi' }],
   openGraph: {
-    title: 'Iqrom Abadi — Mobile Engineer | Building Scalable Mobile Products',
-    description: 'Mobile Engineer specializing in Flutter, Clean Architecture, and Enterprise Mobile Applications.',
+    title: TITLE,
+    description: DESCRIPTION,
     type: 'website',
     locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary',
+    title: TITLE,
+    description: DESCRIPTION,
   },
   robots: {
     index: true,
@@ -32,7 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className="scroll-smooth">
       <body className="min-h-screen text-ink antialiased">
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

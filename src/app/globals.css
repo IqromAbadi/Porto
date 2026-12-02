@@ -170,7 +170,48 @@ body::before {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
 }
 
+/* Stack marquee: the track holds two identical copies, so shifting by half
+ * its width loops seamlessly. Edges fade out with a mask. */
+.marquee-row {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+.marquee-row:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.animate-marquee-left {
+  animation: marquee-left 40s linear infinite;
+}
+.animate-marquee-right {
+  animation: marquee-right 40s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1.5rem;
+    padding: 0 1rem;
+    transform: none !important;
+  }
+  .marquee-track > [aria-hidden="true"] {
+    display: none;
+  }
+
   *,
   *::before,
   *::after {
