@@ -53,7 +53,6 @@ function GalleryNavigation({
   canPrev: boolean;
   canNext: boolean;
 }) {
-
   return (
     <>
       {canPrev && (
@@ -100,7 +99,10 @@ export default function ProjectGalleryPreview({
   const [modalIndex, setModalIndex] = useState(0);
 
   // Carousel: one slide at a time, advances on its own every few seconds.
+  // `slide` runs 0..total; index `total` is a clone of the first image, so the
+  // last image slides forward into the first one instead of rewinding.
   const [slide, setSlide] = useState(0);
+  const [instant, setInstant] = useState(false);
   const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -137,8 +139,8 @@ export default function ProjectGalleryPreview({
   useEffect(() => {
     if (total < 2 || paused || !inView || lightboxOpen || reduceMotion) return;
     const timer = window.setInterval(
-      () => setSlide((i) => (i + 1) % total),
-      4500,
+      () => setSlide((i) => (i >= total ? i : i + 1)),
+      2000,
     );
     return () => window.clearInterval(timer);
   }, [total, paused, inView, lightboxOpen, reduceMotion, slide]);
@@ -289,8 +291,38 @@ export default function ProjectGalleryPreview({
     </AnimatePresence>
   );
 
-  const prevSlide = () => setSlide((i) => (i - 1 + total) % total);
-  const nextSlide = () => setSlide((i) => (i + 1) % total);
+  const current = slide % total;
+
+  // Re-enable the transition after a no-animation jump.
+  const resume = (to?: number) => {
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        setInstant(false);
+        if (to !== undefined) setSlide(to);
+      }),
+    );
+  };
+
+  const nextSlide = () => {
+    if (reduceMotion) return setSlide((i) => (i + 1) % total);
+    setSlide((i) => (i >= total ? i : i + 1));
+  };
+
+  const prevSlide = () => {
+    if (slide > 0) return setSlide(slide - 1);
+    if (reduceMotion) return setSlide(total - 1);
+    // From the first image, jump (unseen) to the clone, then slide back one.
+    setInstant(true);
+    setSlide(total);
+    resume(total - 1);
+  };
+
+  const handleTrackEnd = (e: React.TransitionEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget || slide !== total) return;
+    setInstant(true);
+    setSlide(0);
+    resume();
+  };
 
   return (
     <>
@@ -320,22 +352,30 @@ export default function ProjectGalleryPreview({
             }}
           >
             <div
-              className="flex h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+              className={`flex h-full w-full ${
+                instant
+                  ? "transition-none"
+                  : "transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+              } motion-reduce:transition-none`}
               style={{ transform: `translateX(-${slide * 100}%)` }}
+              onTransitionEnd={handleTrackEnd}
             >
-              {displayImages.map((src, i) => (
+              {(total > 1 && !reduceMotion
+                ? [...displayImages, displayImages[0]]
+                : displayImages
+              ).map((src, i) => (
                 <button
                   key={i}
                   type="button"
-                  onClick={() => openSlide(i)}
+                  onClick={() => openSlide(i % total)}
                   tabIndex={i === slide ? 0 : -1}
                   aria-hidden={i !== slide}
-                  aria-label={t.gallery.open(projectName, i + 1)}
+                  aria-label={t.gallery.open(projectName, (i % total) + 1)}
                   className="flex h-full w-full shrink-0 cursor-zoom-in items-center justify-center p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary sm:p-3"
                 >
                   <GalleryImageTile
                     src={src}
-                    alt={altFor(i)}
+                    alt={altFor(i % total)}
                     className="h-full w-full object-contain"
                   />
                 </button>
@@ -372,12 +412,12 @@ export default function ProjectGalleryPreview({
                   type="button"
                   onClick={() => setSlide(i)}
                   aria-label={t.gallery.goTo(i + 1)}
-                  aria-current={i === slide}
+                  aria-current={i === current}
                   className="group/dot flex h-6 items-center px-1 focus-visible:outline-none"
                 >
                   <span
                     className={`block h-1.5 rounded-full transition-[width,background-color] duration-300 group-focus-visible/dot:ring-2 group-focus-visible/dot:ring-primary ${
-                      i === slide ? "w-6 bg-primary" : "w-1.5 bg-ink/20"
+                      i === current ? "w-6 bg-primary" : "w-1.5 bg-ink/20"
                     }`}
                   />
                 </button>
