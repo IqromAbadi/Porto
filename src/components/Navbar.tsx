@@ -1,8 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { cn } from "@/lib/utils";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import LanguageToggle from "./LanguageToggle";
 
@@ -15,78 +14,79 @@ const navHrefs = [
 ] as const;
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { t } = useLanguage();
   const navLinks = navHrefs.map((l) => ({ href: l.href, label: t.nav[l.key] }));
 
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
     <>
+      {/* Floating pill: sits 12-16px off the top edge, centered, glass surface. */}
       <motion.header
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
+        initial={{ y: -80, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
-          scrolled ? "glass-strong border-x-0 border-t-0 py-3" : "bg-transparent py-5",
-        )}
+        className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-3 sm:top-4 sm:px-4"
       >
-        <nav className="mx-auto flex max-w-screen-2xl items-center justify-between px-6 lg:px-12">
+        <nav
+          aria-label="Primary"
+          className="glass-strong pointer-events-auto flex w-full max-w-md items-center justify-between gap-2 rounded-full p-1.5 shadow-[0_8px_24px_rgba(11,27,51,0.08)] md:w-auto md:max-w-none md:justify-start md:gap-1"
+        >
           {/* Logo */}
           <a
             href="#top"
-            className="text-lg font-bold tracking-tight text-ink transition-colors hover:text-primary"
+            className="inline-flex min-h-10 items-center rounded-full pl-4 pr-3 text-lg font-bold tracking-tight text-ink transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             Iqrom<span className="text-accent">.</span>
           </a>
 
-          {/* Desktop Nav */}
+          {/* Desktop links */}
           <div className="hidden items-center gap-1 md:flex">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="rounded-full px-4 py-2 text-sm font-medium text-muted transition-all duration-300 hover:bg-primary/5 hover:text-primary"
+                className="inline-flex min-h-10 items-center rounded-full px-3.5 text-sm font-medium text-muted transition-colors duration-200 hover:bg-primary/5 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 {link.label}
               </a>
             ))}
           </div>
 
-          <div className="flex items-center gap-2">
-          <LanguageToggle />
+          <span
+            className="mx-1 hidden h-5 w-px bg-line md:block"
+            aria-hidden="true"
+          />
 
-          {/* Mobile menu button */}
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-primary/5 md:hidden"
-            aria-label={t.nav.menu}
-          >
-            <div className="flex flex-col gap-1.5">
-              <motion.span
-                animate={
-                  mobileOpen ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }
-                }
-                className="block h-[1.5px] w-5 bg-ink transition-colors"
-              />
-              <motion.span
-                animate={mobileOpen ? { opacity: 0 } : { opacity: 1 }}
-                className="block h-[1.5px] w-5 bg-ink"
-              />
-              <motion.span
-                animate={
-                  mobileOpen ? { rotate: -45, y: -6 } : { rotate: 0, y: 0 }
-                }
-                className="block h-[1.5px] w-5 bg-ink"
-              />
-            </div>
-          </button>
+          <div className="flex items-center gap-1">
+            <LanguageToggle />
+
+            {/* Mobile menu button */}
+            <button
+              type="button"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:hidden"
+              aria-label={t.nav.menu}
+              aria-expanded={mobileOpen}
+            >
+              <div className="flex flex-col gap-1.5">
+                <motion.span
+                  animate={
+                    mobileOpen ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }
+                  }
+                  className="block h-[1.5px] w-5 bg-ink"
+                />
+                <motion.span
+                  animate={mobileOpen ? { opacity: 0 } : { opacity: 1 }}
+                  className="block h-[1.5px] w-5 bg-ink"
+                />
+                <motion.span
+                  animate={
+                    mobileOpen ? { rotate: -45, y: -6 } : { rotate: 0, y: 0 }
+                  }
+                  className="block h-[1.5px] w-5 bg-ink"
+                />
+              </div>
+            </button>
           </div>
         </nav>
       </motion.header>

@@ -16,7 +16,7 @@ export default function LanguageToggle() {
     <div
       role="group"
       aria-label={t.nav.language}
-      className="glass flex items-center rounded-full p-0.5"
+      className="flex items-center rounded-full border border-line/70 bg-white/50 p-0.5"
     >
       {options.map((o) => (
         <button
