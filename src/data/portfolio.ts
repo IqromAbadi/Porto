@@ -47,6 +47,15 @@ export interface Experience {
   achievements: string[];
 }
 
+export interface Education {
+  school: string;
+  program: string;
+  period: string;
+  detail?: string;
+  certificationsLabel: string;
+  certifications: string[];
+}
+
 export const projects: Project[] = [
   {
     id: "pressensi",
@@ -120,8 +129,8 @@ export const projects: Project[] = [
     id: "tilikeen",
     name: "Tilikeen",
     description:
-      "Smart Meeting Room system deployed across all meeting rooms at Sarinah Building, Jakarta. IoT-based room booking, real-time availability, and environmental monitoring on 21 devices. Published on Google Play Store.",
-    impact: "21 Devices • Google Play Store",
+      "Smart Meeting Room system for all meeting rooms at Sarinah Building, Jakarta. IoT-based room booking, real-time availability, and environmental monitoring, deployed on 21 displays across 21 meeting rooms at Sarinah Building, Jakarta. Published on Google Play Store.",
+    impact: "21 Displays • 21 Meeting Rooms • Google Play Store",
     tech: ["Flutter", "Clean Architecture", "MVVM", "Socket.IO", "REST API"],
     color: "#1D5BD8",
     image: "/projects/tilikeen.jpg",
@@ -147,7 +156,14 @@ export const projects: Project[] = [
     description:
       "Digital learning platform for M-IDES Skadik 502, Subang — West Java. Supports attendance, exams, quizzes, assignments, and event scheduling with multimedia learning materials.",
     impact: "Educational Platform • Huawei Tablets",
-    tech: ["Flutter", "REST API", "PDF", "MP3/MP4", "Huawei Optimized"],
+    tech: [
+      "Flutter",
+      "Selfie Attendance",
+      "Exam & Quiz",
+      "Multimedia (PDF, MP3, MP4)",
+      "Optimized for Huawei Tablets",
+      "REST API",
+    ],
     color: "#1D5BD8",
     image: "/projects/mides.jpg",
     gradient: "from-primary-500/10 to-teal-500/5",
@@ -188,25 +204,23 @@ export const caseStudies: CaseStudyData[] = [
       "Firebase for real-time data synchronization",
       "Google Play Store & App Store publishing",
     ],
-    result: [
-      "Used by operators and technicians across Indonesia and published on both Google Play Store and Apple App Store. As of December 2026, Google Play shows 500+ monthly active devices.",
-      "On iOS, App Store visibility and adoption continue to grow, with 2.54K impressions (+157%), 1.2K product page views (+952%), 60 first-time downloads (+42.9%), 137 redownloads (+427%), and 907 app updates (+430%).",
-    ],
+    result:
+      "Used by operators and technicians across Indonesia and published on both stores: Pressensi (Android) · My Pressence (iOS). As of December 2026 on Android, the app reaches 500+ monthly active devices, has a 0.00% crash rate on the latest release, and 77% of installs are on the latest version.",
     metrics: [
       {
         label: "Monthly Active Devices",
         value: "500+",
-        caption: "Google Play · Dec 2026",
+        caption: "Android · Dec 2026",
       },
       {
-        label: "Usage",
-        value: "Indonesia",
-        caption: "Operators & technicians",
+        label: "Crash Rate",
+        value: "0.00%",
+        caption: "Latest release",
       },
       {
-        label: "Platforms",
-        value: "2",
-        caption: "Android & iOS",
+        label: "Latest Version",
+        value: "77%",
+        caption: "Of installs",
       },
     ],
     note: 'Available as "Pressensi" on Google Play and "My Pressence" on the App Store.',
@@ -303,7 +317,7 @@ export const caseStudies: CaseStudyData[] = [
     result:
       "Successfully deployed across all 21 meeting rooms at Sarinah Building, Jakarta, with publication on Google Play Store. The platform delivers real-time room availability, instant booking, environmental monitoring, and a seamless user experience for building management and tenants alike.",
     metrics: [
-      { label: "Devices", value: "21" },
+      { label: "Displays / Rooms", value: "21", caption: "1 display per meeting room" },
       { label: "Location", value: "Sarinah" },
       { label: "Store", value: "Play Store" },
     ],
@@ -336,7 +350,7 @@ export const caseStudies: CaseStudyData[] = [
     metrics: [
       { label: "Location", value: "Subang, Jabar" },
       { label: "Platform", value: "Huawei Tablet" },
-      { label: "Device", value: "51" },
+      { label: "Devices", value: "51" },
     ],
     gradient: "from-primary-600 to-primary-400",
   },
@@ -414,6 +428,29 @@ export const experiences: Experience[] = [
       "Integrated Firebase, REST APIs, and WhatsApp for operations and customer communication.",
       "Managed the full cycle from planning and testing to handover and documentation.",
     ],
+  },
+];
+
+export const education: Education[] = [
+  {
+    school: "Universitas Amikom Purwokerto",
+    program: "Bachelor of Informatics",
+    period: "2021 — 2025",
+    detail: "GPA 3.88",
+    certificationsLabel: "Certifications",
+    certifications: [
+      "Red Hat System Administration I (RH124)",
+      "Microsoft DOT (Desktop Office Training)",
+      "English Certification",
+      "MBKM Batch 6: Mobile Application Development",
+    ],
+  },
+  {
+    school: "SMK Kesatrian Purwokerto",
+    program: "Computer and Network Engineering",
+    period: "2018 — 2021",
+    certificationsLabel: "Certificate",
+    certifications: ["Certificate of Competency (PT Telkom Indonesia)"],
   },
 ];
 

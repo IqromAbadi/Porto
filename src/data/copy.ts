@@ -6,6 +6,8 @@ export const t = {
     caseStudiesShort: "Cases",
     stack: "Stack",
     experience: "Experience",
+    education: "Education",
+    educationShort: "Edu",
     contact: "Contact",
   },
   hero: {
@@ -46,6 +48,7 @@ export const t = {
       `View ${app} on the App Store (opens in a new tab)`,
   },
   experience: { eyebrow: "Career", title: "Experience" },
+  education: { eyebrow: "Background", title: "Education & Certifications" },
   techStack: {
     eyebrow: "Expertise",
     title: "Technology Stack",

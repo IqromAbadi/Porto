@@ -9,6 +9,7 @@ const navItems = [
   { id: "projects", label: t.nav.work, short: t.nav.work },
   { id: "case-studies", label: t.nav.caseStudies, short: t.nav.caseStudiesShort },
   { id: "experience", label: t.nav.experience, short: t.nav.experience },
+  { id: "education", label: t.nav.education, short: t.nav.educationShort },
   { id: "tech-stack", label: t.nav.stack, short: t.nav.stack },
   { id: "contact", label: t.nav.contact, short: t.nav.contact },
 ] as const;
@@ -91,7 +92,7 @@ export default function Navbar() {
               href={`#${item.id}`}
               aria-current={isActive ? "true" : undefined}
               className={cn(
-                "flex min-h-11 min-w-0 flex-1 items-center justify-center rounded-full px-1 text-xs font-medium leading-none transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                "flex min-h-11 min-w-0 flex-1 items-center justify-center rounded-full px-0.5 text-[11px] font-medium leading-none transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                 isActive
                   ? "bg-primary/10 text-primary"
                   : "text-muted active:bg-primary/5",

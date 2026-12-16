@@ -432,8 +432,8 @@ export default function ProjectGalleryPreview({
                   key={i}
                   type="button"
                   onClick={() => openSlide(i % total)}
-                  tabIndex={i === slide ? 0 : -1}
-                  aria-hidden={i !== slide}
+                  tabIndex={i === slide && i < total ? 0 : -1}
+                  aria-hidden={i !== slide || i >= total}
                   aria-label={t.gallery.open(projectName, (i % total) + 1)}
                   style={{ backgroundColor: slideColors[i % total] ?? "#ffffff" }}
                   className="relative flex h-full w-full shrink-0 cursor-zoom-in items-center justify-center overflow-hidden p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary sm:p-3"
@@ -448,7 +448,7 @@ export default function ProjectGalleryPreview({
                   />
                   <GalleryImageTile
                     src={src}
-                    alt={altFor(i % total)}
+                    alt={i >= total ? "" : altFor(i)}
                     className="relative max-h-full max-w-full object-contain"
                     feather
                     onColor={(c) =>

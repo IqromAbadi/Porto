@@ -142,19 +142,19 @@ export default function CaseStudy() {
                       <div className="text-xs font-semibold uppercase tracking-wider text-faint mb-3">
                         {t.caseStudy.techStack}
                       </div>
-                      <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                      <ul className="flex flex-wrap gap-1.5 sm:gap-2" aria-label={t.caseStudy.techStack}>
                         {study.architecture.map((item, i) => {
                           const tech = item.split(" with ")[0].split(" ")[0];
                           return (
-                            <span
+                            <li
                               key={i}
                               className="rounded-full bg-mist px-2.5 sm:px-3 py-1 text-[10px] sm:text-xs font-medium text-muted"
                             >
                               {tech}
-                            </span>
+                            </li>
                           );
                         })}
-                      </div>
+                      </ul>
                     </div>
                   </div>
                 </motion.div>
@@ -228,10 +228,10 @@ export default function CaseStudy() {
                       >
                         <span className="break-words text-xl font-bold text-ink lg:text-2xl">
                           {metric.value}
-                        </span>
+                        </span>{" "}
                         <span className="mt-1 break-words text-[11px] font-medium leading-tight text-muted">
                           {metric.label}
-                        </span>
+                        </span>{" "}
                         {metric.caption && (
                           <span className="mt-1 break-words text-[10px] leading-tight text-muted">
                             {metric.caption}

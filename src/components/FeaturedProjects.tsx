@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
@@ -87,16 +88,16 @@ export default function FeaturedProjects() {
                     </div>
 
                     {/* Tech Stack */}
-                    <div className="flex flex-wrap gap-2">
+                    <ul className="flex flex-wrap gap-2" aria-label="Tech stack">
                       {project.tech.map((tech) => (
-                        <span
+                        <li
                           key={tech}
                           className="rounded-full border border-line bg-white/90 px-2.5 sm:px-3.5 py-1 sm:py-1.5 text-[10px] sm:text-xs font-medium text-muted transition-colors hover:border-primary/40 hover:text-primary whitespace-nowrap"
                         >
                           {tech}
-                        </span>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
 
                     {/* Impact */}
                     <div className="flex items-start gap-2 sm:gap-3 rounded-xl sm:rounded-2xl border border-line bg-white px-4 sm:px-5 py-2.5 sm:py-3">
