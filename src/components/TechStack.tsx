@@ -2,8 +2,8 @@
 
 import { motion } from "framer-motion";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { useContent } from "@/i18n/useContent";
-import { useLanguage } from "@/i18n/LanguageProvider";
+import { t } from "@/data/copy";
+import { techCategories } from "@/data/portfolio";
 import { Smartphone, Layers, Cloud, Cpu } from "lucide-react";
 
 const iconComponents: Record<
@@ -41,8 +41,6 @@ const itemVariants = {
 
 export default function TechStack() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
-  const { techCategories } = useContent();
-  const { t } = useLanguage();
 
   return (
     <section id="tech-stack" className="relative border-y border-white/70 bg-white/40 py-32 lg:py-40">

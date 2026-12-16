@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { LanguageProvider } from '@/i18n/LanguageProvider';
 
 const TITLE = 'Iqrom Abadi — Mobile Engineer | Building Scalable Mobile Products';
 const DESCRIPTION =
@@ -41,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className="scroll-smooth">
       <body className="min-h-screen text-ink antialiased">
-        <LanguageProvider>{children}</LanguageProvider>
+        {children}
       </body>
     </html>
   );

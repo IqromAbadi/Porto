@@ -3,8 +3,8 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { useContent } from "@/i18n/useContent";
-import { useLanguage } from "@/i18n/LanguageProvider";
+import { t } from "@/data/copy";
+import { projects } from "@/data/portfolio";
 import ProjectGalleryPreview from "./ProjectGalleryPreview";
 
 const containerVariants = {
@@ -26,8 +26,6 @@ const itemVariants = {
 
 export default function FeaturedProjects() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
-  const { projects } = useContent();
-  const { t } = useLanguage();
 
   return (
     <section id="projects" className="relative py-32 lg:py-40">

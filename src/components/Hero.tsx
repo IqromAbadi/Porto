@@ -1,12 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useLanguage } from "@/i18n/LanguageProvider";
+import { t } from "@/data/copy";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
 export default function Hero() {
-  const { t } = useLanguage();
   const stats = t.hero.stats;
 
   return (

@@ -3,35 +3,13 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { useLanguage } from "@/i18n/LanguageProvider";
+import { t } from "@/data/copy";
 import { ChevronLeft, ChevronRight, X, ImageIcon } from "lucide-react";
 
 interface ProjectGalleryPreviewProps {
   images: string[];
   projectName: string;
   alts?: string[];
-}
-
-function getGalleryGridClass(total: number) {
-  if (total >= 6) {
-    return "grid grid-cols-3 gap-1.5 sm:gap-2";
-  }
-
-  return "flex flex-wrap justify-center gap-1.5 sm:gap-2";
-}
-
-function getGalleryTileClass(total: number) {
-  // A single image is usually a store feature graphic (2:1), so it gets the
-  // full width at its own ratio instead of a cropped one-third 4:3 tile.
-  if (total === 1) {
-    return "aspect-[2/1] w-full";
-  }
-
-  if (total >= 6) {
-    return "aspect-[4/3] w-full";
-  }
-
-  return "aspect-[4/3] w-[calc((100%-0.75rem)/3)] sm:w-[calc((100%-1rem)/3)]";
 }
 
 function GalleryImageTile({
@@ -59,7 +37,7 @@ function GalleryImageTile({
       alt={alt}
       loading="lazy"
       onError={() => setError(true)}
-      className={`object-cover ${className}`}
+      className={className}
     />
   );
 }
@@ -75,7 +53,6 @@ function GalleryNavigation({
   canPrev: boolean;
   canNext: boolean;
 }) {
-  const { t } = useLanguage();
 
   return (
     <>
@@ -113,7 +90,6 @@ export default function ProjectGalleryPreview({
   projectName,
   alts,
 }: ProjectGalleryPreviewProps) {
-  const { t } = useLanguage();
   const altFor = (i: number) =>
     alts?.[i] ?? t.gallery.defaultAlt(projectName, i + 1);
   const displayImages = images.length > 0 ? images.slice(0, 6) : [];
@@ -123,13 +99,58 @@ export default function ProjectGalleryPreview({
   const [modalOpen, setModalOpen] = useState(false);
   const [modalIndex, setModalIndex] = useState(0);
 
+  // Carousel: one slide at a time, advances on its own every few seconds.
+  const [slide, setSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const touchStartX = useRef<number | null>(null);
 
   // Overlays render into <body> through a portal. The gallery sits inside a
   // glass card (backdrop-filter + overflow-hidden), which would otherwise
   // become the containing block for `position: fixed` and clip the lightbox.
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReduceMotion(mq.matches);
+    const onChange = () => setReduceMotion(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  // Only run while the carousel is on screen.
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.3 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const lightboxOpen = activeIndex !== null || modalOpen;
+  useEffect(() => {
+    if (total < 2 || paused || !inView || lightboxOpen || reduceMotion) return;
+    const timer = window.setInterval(
+      () => setSlide((i) => (i + 1) % total),
+      4500,
+    );
+    return () => window.clearInterval(timer);
+  }, [total, paused, inView, lightboxOpen, reduceMotion, slide]);
+
+  const openSlide = (i: number) => {
+    if (window.matchMedia("(min-width: 640px)").matches) {
+      setActiveIndex(i);
+    } else {
+      setModalIndex(i);
+      setModalOpen(true);
+    }
+  };
 
   const goNext = useCallback(() => {
     if (activeIndex !== null) {
@@ -268,76 +289,104 @@ export default function ProjectGalleryPreview({
     </AnimatePresence>
   );
 
+  const prevSlide = () => setSlide((i) => (i - 1 + total) % total);
+  const nextSlide = () => setSlide((i) => (i + 1) % total);
+
   return (
     <>
-      {/* Desktop Gallery */}
-      <div ref={containerRef} className="relative hidden w-full sm:block">
+      <div
+        ref={containerRef}
+        className="relative w-full"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={t.gallery.previewOf(projectName)}
+      >
         <div className="relative overflow-hidden rounded-xl border border-line bg-white p-3 shadow-sm sm:rounded-[1.5rem] sm:p-4 lg:rounded-[2rem]">
-          <motion.div
-            animate={{
-              opacity: activeIndex !== null ? 0.25 : 1,
-              filter: activeIndex !== null ? "blur(3px)" : "blur(0px)",
+          {/* Stage: fixed ratio, every image is contained whole, never cropped */}
+          <div
+            className="group relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-mist sm:rounded-xl"
+            onTouchStart={(e) => {
+              touchStartX.current = e.touches[0].clientX;
             }}
-            transition={{ duration: 0.3 }}
-            className={getGalleryGridClass(total)}
+            onTouchEnd={(e) => {
+              if (touchStartX.current === null) return;
+              const dx = e.changedTouches[0].clientX - touchStartX.current;
+              touchStartX.current = null;
+              if (Math.abs(dx) > 40) (dx < 0 ? nextSlide : prevSlide)();
+            }}
           >
-            {displayImages.map((src, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => setActiveIndex(i)}
-                className={`relative ${getGalleryTileClass(
-                  total,
-                )} cursor-zoom-in overflow-hidden rounded-xl bg-mist transition-all duration-300 sm:rounded-2xl ${
-                  activeIndex === i
-                    ? "scale-[1.03] ring-2 ring-primary ring-offset-1"
-                    : "hover:scale-[1.02]"
-                }`}
-                aria-label={t.gallery.open(projectName, i + 1)}
-              >
-                <GalleryImageTile
-                  src={src}
-                  alt={altFor(i)}
-                  className="absolute inset-0 h-full w-full"
-                />
-              </button>
-            ))}
-          </motion.div>
+            <div
+              className="flex h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+              style={{ transform: `translateX(-${slide * 100}%)` }}
+            >
+              {displayImages.map((src, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => openSlide(i)}
+                  tabIndex={i === slide ? 0 : -1}
+                  aria-hidden={i !== slide}
+                  aria-label={t.gallery.open(projectName, i + 1)}
+                  className="flex h-full w-full shrink-0 cursor-zoom-in items-center justify-center p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary sm:p-3"
+                >
+                  <GalleryImageTile
+                    src={src}
+                    alt={altFor(i)}
+                    className="h-full w-full object-contain"
+                  />
+                </button>
+              ))}
+            </div>
+
+            {total > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={prevSlide}
+                  aria-label={t.gallery.previous}
+                  className="absolute left-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-white/80 text-ink shadow-md backdrop-blur-md transition-opacity duration-200 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={nextSlide}
+                  aria-label={t.gallery.next}
+                  className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-white/80 text-ink shadow-md backdrop-blur-md transition-opacity duration-200 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </>
+            )}
+          </div>
+
+          {total > 1 && (
+            <div className="mt-3 flex items-center justify-center sm:mt-4">
+              {displayImages.map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => setSlide(i)}
+                  aria-label={t.gallery.goTo(i + 1)}
+                  aria-current={i === slide}
+                  className="group/dot flex h-6 items-center px-1 focus-visible:outline-none"
+                >
+                  <span
+                    className={`block h-1.5 rounded-full transition-[width,background-color] duration-300 group-focus-visible/dot:ring-2 group-focus-visible/dot:ring-primary ${
+                      i === slide ? "w-6 bg-primary" : "w-1.5 bg-ink/20"
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <p className="mt-2 text-center text-[10px] font-medium text-faint sm:mt-3 sm:text-xs">
-          {t.gallery.screens(total)}
-        </p>
-      </div>
-
-      {/* Mobile Gallery */}
-      <div className="relative w-full sm:hidden">
-        <div className="relative overflow-hidden rounded-xl border border-line bg-white p-3 shadow-sm">
-          <div className={getGalleryGridClass(total)}>
-            {displayImages.map((src, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => {
-                  setModalIndex(i);
-                  setModalOpen(true);
-                }}
-                className={`relative ${getGalleryTileClass(
-                  total,
-                )} cursor-pointer overflow-hidden rounded-xl bg-mist transition-transform duration-150 active:scale-95`}
-                aria-label={t.gallery.open(projectName, i + 1)}
-              >
-                <GalleryImageTile
-                  src={src}
-                  alt={altFor(i)}
-                  className="absolute inset-0 h-full w-full"
-                />
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <p className="mt-2 text-center text-[10px] font-medium text-faint">
           {t.gallery.screens(total)}
         </p>
       </div>

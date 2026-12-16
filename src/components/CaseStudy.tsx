@@ -2,9 +2,8 @@
 
 import { motion } from "framer-motion";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { caseStudies as caseStudiesEn } from "@/data/portfolio";
-import { useContent } from "@/i18n/useContent";
-import { useLanguage } from "@/i18n/LanguageProvider";
+import { caseStudies } from "@/data/portfolio";
+import { t } from "@/data/copy";
 import { Apple, CheckCircle2, Play } from "lucide-react";
 
 // "Pressensi — Nationwide Attendance" -> "Pressensi"
@@ -21,8 +20,6 @@ const fadeInUp = {
 
 export default function CaseStudy() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.05 });
-  const { caseStudies } = useContent();
-  const { t } = useLanguage();
 
   return (
     <section id="case-studies" className="relative border-y border-white/70 bg-white/40 py-32 lg:py-40">
@@ -146,7 +143,7 @@ export default function CaseStudy() {
                         {t.caseStudy.techStack}
                       </div>
                       <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                        {caseStudiesEn[studyIndex].architecture.map((item, i) => {
+                        {study.architecture.map((item, i) => {
                           const tech = item.split(" with ")[0].split(" ")[0];
                           return (
                             <span

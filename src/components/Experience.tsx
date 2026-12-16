@@ -2,8 +2,8 @@
 
 import { motion } from "framer-motion";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { useContent } from "@/i18n/useContent";
-import { useLanguage } from "@/i18n/LanguageProvider";
+import { t } from "@/data/copy";
+import { experiences } from "@/data/portfolio";
 
 const itemVariants = {
   hidden: { opacity: 0, x: -30 },
@@ -16,8 +16,6 @@ const itemVariants = {
 
 export default function Experience() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.05 });
-  const { experiences } = useContent();
-  const { t } = useLanguage();
 
   return (
     <section id="experience" className="relative py-32 lg:py-40">

@@ -1,37 +1,54 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { useLanguage } from "@/i18n/LanguageProvider";
-import LanguageToggle from "./LanguageToggle";
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { t } from "@/data/copy";
+import { cn } from "@/lib/utils";
 
-const navHrefs = [
-  { href: "#projects", key: "work" },
-  { href: "#case-studies", key: "caseStudies" },
-  { href: "#experience", key: "experience" },
-  { href: "#tech-stack", key: "stack" },
-  { href: "#contact", key: "contact" },
+const navItems = [
+  { id: "projects", label: t.nav.work, short: t.nav.work },
+  { id: "case-studies", label: t.nav.caseStudies, short: t.nav.caseStudiesShort },
+  { id: "experience", label: t.nav.experience, short: t.nav.experience },
+  { id: "tech-stack", label: t.nav.stack, short: t.nav.stack },
+  { id: "contact", label: t.nav.contact, short: t.nav.contact },
 ] as const;
 
+const ease = [0.16, 1, 0.3, 1] as const;
+
 export default function Navbar() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const { t } = useLanguage();
-  const navLinks = navHrefs.map((l) => ({ href: l.href, label: t.nav[l.key] }));
+  // The section nearest the middle of the viewport is the current one.
+  const [active, setActive] = useState<string | null>(null);
+
+  useEffect(() => {
+    const visible = new Map<string, boolean>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => visible.set(e.target.id, e.isIntersecting));
+        const current = navItems.find((n) => visible.get(n.id));
+        setActive(current ? current.id : null);
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    navItems.forEach((n) => {
+      const el = document.getElementById(n.id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
 
   return (
     <>
-      {/* Floating pill: sits 12-16px off the top edge, centered, glass surface. */}
+      {/* Desktop: floating pill at the top */}
       <motion.header
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-3 sm:top-4 sm:px-4"
+        transition={{ duration: 0.6, ease }}
+        className="pointer-events-none fixed inset-x-0 top-4 z-50 hidden justify-center px-4 md:flex"
       >
         <nav
           aria-label="Primary"
-          className="glass-strong pointer-events-auto flex w-full max-w-md items-center justify-between gap-2 rounded-full p-1.5 shadow-[0_8px_24px_rgba(11,27,51,0.08)] md:w-auto md:max-w-none md:justify-start md:gap-1"
+          className="glass-strong pointer-events-auto flex items-center gap-1 rounded-full p-1.5 shadow-[0_8px_24px_rgba(11,27,51,0.08)]"
         >
-          {/* Logo */}
           <a
             href="#top"
             className="inline-flex min-h-10 items-center rounded-full pl-4 pr-3 text-lg font-bold tracking-tight text-ink transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
@@ -39,86 +56,52 @@ export default function Navbar() {
             Iqrom<span className="text-accent">.</span>
           </a>
 
-          {/* Desktop links */}
-          <div className="hidden items-center gap-1 md:flex">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="inline-flex min-h-10 items-center rounded-full px-3.5 text-sm font-medium text-muted transition-colors duration-200 hover:bg-primary/5 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-
-          <span
-            className="mx-1 hidden h-5 w-px bg-line md:block"
-            aria-hidden="true"
-          />
-
-          <div className="flex items-center gap-1">
-            <LanguageToggle />
-
-            {/* Mobile menu button */}
-            <button
-              type="button"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:hidden"
-              aria-label={t.nav.menu}
-              aria-expanded={mobileOpen}
+          {navItems.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              aria-current={active === item.id ? "true" : undefined}
+              className={cn(
+                "inline-flex min-h-10 items-center rounded-full px-3.5 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                active === item.id
+                  ? "bg-primary/10 text-primary"
+                  : "text-muted hover:bg-primary/5 hover:text-primary",
+              )}
             >
-              <div className="flex flex-col gap-1.5">
-                <motion.span
-                  animate={
-                    mobileOpen ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }
-                  }
-                  className="block h-[1.5px] w-5 bg-ink"
-                />
-                <motion.span
-                  animate={mobileOpen ? { opacity: 0 } : { opacity: 1 }}
-                  className="block h-[1.5px] w-5 bg-ink"
-                />
-                <motion.span
-                  animate={
-                    mobileOpen ? { rotate: -45, y: -6 } : { rotate: 0, y: 0 }
-                  }
-                  className="block h-[1.5px] w-5 bg-ink"
-                />
-              </div>
-            </button>
-          </div>
+              {item.label}
+            </a>
+          ))}
         </nav>
       </motion.header>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 flex items-center justify-center bg-canvas/90 backdrop-blur-xl md:hidden"
-          >
-            <nav className="flex flex-col items-center gap-8">
-              {navLinks.map((link, i) => (
-                <motion.a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 * i, duration: 0.4 }}
-                  className="text-2xl font-semibold text-ink transition-colors hover:text-primary"
-                >
-                  {link.label}
-                </motion.a>
-              ))}
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Mobile: tab bar pill floating at the bottom, like a web app */}
+      <motion.nav
+        aria-label="Primary"
+        initial={{ y: 80, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.6, ease }}
+        style={{ bottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
+        className="glass-strong fixed inset-x-3 z-50 mx-auto flex max-w-md items-stretch justify-between rounded-full p-1.5 shadow-[0_8px_24px_rgba(11,27,51,0.12)] md:hidden"
+      >
+        {navItems.map((item) => {
+          const isActive = active === item.id;
+          return (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              aria-current={isActive ? "true" : undefined}
+              className={cn(
+                "flex min-h-11 min-w-0 flex-1 items-center justify-center rounded-full px-1 text-xs font-medium leading-none transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                isActive
+                  ? "bg-primary/10 text-primary"
+                  : "text-muted active:bg-primary/5",
+              )}
+            >
+              <span className="truncate">{item.short}</span>
+            </a>
+          );
+        })}
+      </motion.nav>
     </>
   );
 }

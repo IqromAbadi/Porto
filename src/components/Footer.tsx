@@ -1,15 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useLanguage } from "@/i18n/LanguageProvider";
+import { t } from "@/data/copy";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  const { t } = useLanguage();
 
   return (
     <footer className="relative border-t border-line/70">
-      <div className="mx-auto max-w-screen-2xl px-6 py-12 lg:px-12">
+      <div className="mx-auto max-w-screen-2xl px-6 pb-28 pt-12 md:pb-12 lg:px-12">
         <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
           {/* Logo */}
           <motion.a

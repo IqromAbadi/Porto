@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { useLanguage } from "@/i18n/LanguageProvider";
+import { t } from "@/data/copy";
 import { contactInfo } from "@/data/portfolio";
 import {
   Mail,
@@ -11,7 +11,6 @@ import {
   MessageCircle,
   ArrowUpRight,
   Send,
-  Download,
 } from "lucide-react";
 
 const getContactMethods = (linkedinValue: string) => [
@@ -42,7 +41,7 @@ const getContactMethods = (linkedinValue: string) => [
   {
     icon: MessageCircle,
     label: "WhatsApp",
-    value: contactInfo.whatsapp,
+    value: t.contact.whatsappValue,
     href: `https://wa.me/${contactInfo.whatsapp.replace(/\+/g, "")}`,
     color: "group-hover:text-[#25D366] group-hover:border-[#25D366]",
     bg: "group-hover:bg-green-50",
@@ -51,14 +50,13 @@ const getContactMethods = (linkedinValue: string) => [
 
 export default function Contact() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
-  const { t } = useLanguage();
   const contactMethods = getContactMethods(t.contact.linkedinValue);
 
   return (
     <section id="contact" className="relative py-32 lg:py-40">
       <div className="mx-auto max-w-screen-2xl px-6 lg:px-12">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-24">
-          {/* Left - Headline */}
+          {/* Left - Intro */}
           <motion.div
             ref={ref}
             initial={{ opacity: 0, y: 30 }}
@@ -69,16 +67,7 @@ export default function Contact() {
             <span className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
               {t.contact.eyebrow}
             </span>
-            <h2 className="mt-6 text-display-lg text-ink leading-[1.05]">
-              {t.contact.headline[0]}
-              <br />
-              {t.contact.headline[1]}
-              <br />
-              <span className="text-primary">{t.contact.headline[2]}</span>
-              <br />
-              {t.contact.headline[3]}
-            </h2>
-            <p className="mt-8 max-w-md text-base leading-relaxed text-muted">
+            <p className="mt-6 max-w-md text-pretty text-base leading-relaxed text-muted">
               {t.contact.intro}
             </p>
 
@@ -86,7 +75,7 @@ export default function Contact() {
             <div className="mt-8 flex flex-wrap gap-3 self-start">
               <a
                 href={`mailto:${contactInfo.email}`}
-                className="inline-flex items-center gap-3 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition-all duration-300 hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 group"
+                className="inline-flex min-h-12 items-center gap-3 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition-colors duration-300 hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 group"
               >
                 <Send className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 {t.contact.sendEmail}
@@ -94,10 +83,9 @@ export default function Contact() {
               <a
                 href="/cv-iqrom-abadi.pdf"
                 download
-                className="glass group inline-flex min-h-12 items-center justify-center gap-3 rounded-full px-7 py-3 text-sm font-semibold text-ink transition-colors duration-300 hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                className="glass inline-flex min-h-12 items-center justify-center rounded-full px-7 py-3 text-sm font-semibold text-ink transition-colors duration-300 hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 {t.contact.downloadCv}
-                <Download className="h-4 w-4 text-muted transition-transform duration-300 group-hover:translate-y-0.5" />
               </a>
             </div>
           </motion.div>
@@ -126,18 +114,18 @@ export default function Contact() {
                   }}
                   className={`group flex items-center gap-5 glass rounded-2xl p-6 transition-colors duration-500 ${method.color} ${method.bg}`}
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/80 transition-colors group-hover:bg-white">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/80 transition-colors group-hover:bg-white">
                     <Icon className="h-5 w-5 text-ink transition-colors group-hover:inherit" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="text-xs font-semibold uppercase tracking-wider text-faint group-hover:text-inherit">
                       {method.label}
                     </div>
-                    <div className="mt-0.5 break-all text-sm font-medium text-ink">
+                    <div className="mt-0.5 break-words text-sm font-medium text-ink">
                       {method.value}
                     </div>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 text-faint/50 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-inherit" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-faint/50 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-inherit" />
                 </motion.a>
               );
             })}

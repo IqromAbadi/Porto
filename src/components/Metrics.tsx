@@ -2,8 +2,8 @@
 
 import { motion } from "framer-motion";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { useContent } from "@/i18n/useContent";
-import { useLanguage } from "@/i18n/LanguageProvider";
+import { t } from "@/data/copy";
+import { stackHighlights } from "@/data/portfolio";
 import {
   Apple,
   Bluetooth,
@@ -74,8 +74,6 @@ function StackTile({ name, icon }: { name: string; icon: string }) {
 
 export default function Metrics() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
-  const { stackHighlights } = useContent();
-  const { t } = useLanguage();
   const half = Math.ceil(stackHighlights.length / 2);
   const rows = [
     { items: stackHighlights.slice(0, half), direction: "right" as const },
