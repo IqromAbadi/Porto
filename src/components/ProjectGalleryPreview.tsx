@@ -12,16 +12,76 @@ interface ProjectGalleryPreviewProps {
   alts?: string[];
 }
 
+// Average the four corners of the image so the frame around it can match.
+function edgeColor(img: HTMLImageElement): string | null {
+  try {
+    const size = 16;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) return null;
+    ctx.drawImage(img, 0, 0, size, size);
+    const pts = [
+      [0, 0],
+      [size - 1, 0],
+      [0, size - 1],
+      [size - 1, size - 1],
+    ];
+    let r = 0;
+    let g = 0;
+    let b = 0;
+    for (const [x, y] of pts) {
+      const d = ctx.getImageData(x, y, 1, 1).data;
+      r += d[0];
+      g += d[1];
+      b += d[2];
+    }
+    const n = pts.length;
+    return `rgb(${Math.round(r / n)}, ${Math.round(g / n)}, ${Math.round(b / n)})`;
+  } catch {
+    return null;
+  }
+}
+
+// Fade the picture's own edges so it melts into the backdrop, no hard line.
+const featherGradient = (dir: string) =>
+  `linear-gradient(${dir}, transparent 0, #000 4%, #000 96%, transparent 100%)`;
+const featherMask: React.CSSProperties = {
+  WebkitMaskImage: `${featherGradient("to right")}, ${featherGradient("to bottom")}`,
+  maskImage: `${featherGradient("to right")}, ${featherGradient("to bottom")}`,
+  WebkitMaskComposite: "source-in",
+  maskComposite: "intersect",
+};
+
 function GalleryImageTile({
   src,
   alt,
   className = "",
+  onColor,
+  feather = false,
 }: {
   src: string;
   alt: string;
   className?: string;
+  onColor?: (color: string) => void;
+  feather?: boolean;
 }) {
   const [error, setError] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  const report = () => {
+    const el = imgRef.current;
+    if (!el || !onColor) return;
+    const c = edgeColor(el);
+    if (c) onColor(c);
+  };
+
+  // Cached images can finish loading before React attaches onLoad.
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) report();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [src]);
 
   if (error) {
     return (
@@ -33,11 +93,14 @@ function GalleryImageTile({
 
   return (
     <img
+      ref={imgRef}
       src={src}
       alt={alt}
       loading="lazy"
+      onLoad={report}
       onError={() => setError(true)}
       className={className}
+      style={feather ? featherMask : undefined}
     />
   );
 }
@@ -103,6 +166,7 @@ export default function ProjectGalleryPreview({
   // last image slides forward into the first one instead of rewinding.
   const [slide, setSlide] = useState(0);
   const [instant, setInstant] = useState(false);
+  const [slideColors, setSlideColors] = useState<Record<number, string>>({});
   const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -340,7 +404,7 @@ export default function ProjectGalleryPreview({
         <div className="relative overflow-hidden rounded-xl border border-line bg-white p-3 shadow-sm sm:rounded-[1.5rem] sm:p-4 lg:rounded-[2rem]">
           {/* Stage: fixed ratio, every image is contained whole, never cropped */}
           <div
-            className="group relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-mist sm:rounded-xl"
+            className="group relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-white sm:rounded-xl"
             onTouchStart={(e) => {
               touchStartX.current = e.touches[0].clientX;
             }}
@@ -371,12 +435,27 @@ export default function ProjectGalleryPreview({
                   tabIndex={i === slide ? 0 : -1}
                   aria-hidden={i !== slide}
                   aria-label={t.gallery.open(projectName, (i % total) + 1)}
-                  className="flex h-full w-full shrink-0 cursor-zoom-in items-center justify-center p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary sm:p-3"
+                  style={{ backgroundColor: slideColors[i % total] ?? "#ffffff" }}
+                  className="relative flex h-full w-full shrink-0 cursor-zoom-in items-center justify-center overflow-hidden p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary sm:p-3"
                 >
+                  {/* Soft backdrop: the same picture, blurred, over the edge color */}
+                  <img
+                    src={src}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-2xl"
+                  />
                   <GalleryImageTile
                     src={src}
                     alt={altFor(i % total)}
-                    className="h-full w-full object-contain"
+                    className="relative max-h-full max-w-full object-contain"
+                    feather
+                    onColor={(c) =>
+                      setSlideColors((prev) =>
+                        prev[i % total] === c ? prev : { ...prev, [i % total]: c },
+                      )
+                    }
                   />
                 </button>
               ))}
