@@ -19,7 +19,6 @@ export interface CaseStudyData {
   overview: string;
   highlights: string[];
   tech: string[];
-  result?: string[];
   metrics: { label: string; value: string; caption?: string }[];
   note?: string;
   storeLinks?: {
@@ -273,10 +272,6 @@ export const caseStudies: CaseStudyData[] = [
       "Device Owner Mode",
       "Android TV",
     ],
-    result: [
-      "Successfully deployed across Domestic and International terminals at Soekarno-Hatta Airport. The system provides real-time toilet occupancy monitoring, enables remote device management, and maintains 24/7 operational stability — setting a new standard for smart facility management in Indonesian airports.",
-      "Running 24/7 on 4 operational displays at Soekarno-Hatta Airport — 2 in the Domestic terminal and 2 in the International terminal.",
-    ],
     metrics: [
       { label: "Deployment", value: "Soekarno-Hatta" },
       { label: "Platform", value: "Android TV" },
@@ -304,9 +299,6 @@ export const caseStudies: CaseStudyData[] = [
       "MVVM",
       "Socket.IO",
       "REST API",
-    ],
-    result: [
-      "Successfully deployed across all 21 meeting rooms at Sarinah Building, Jakarta, with publication on Google Play Store. The platform delivers real-time room availability, instant booking, environmental monitoring, and a seamless user experience for building management and tenants alike.",
     ],
     metrics: [
       { label: "Displays / Rooms", value: "21", caption: "1 display per meeting room" },
@@ -338,9 +330,6 @@ export const caseStudies: CaseStudyData[] = [
       "Multimedia (PDF, MP3, MP4)",
       "Optimized for Huawei Tablets",
       "REST API",
-    ],
-    result: [
-      "Successfully deployed at M-IDES Skadik 502, Subang — West Java. The platform enables digital attendance tracking, online examinations and quizzes, assignment management, and multimedia learning — transforming the educational experience for students and instructors with a modern, tablet-optimized mobile solution.",
     ],
     metrics: [
       { label: "Location", value: "Subang, Jabar" },

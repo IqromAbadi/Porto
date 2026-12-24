@@ -143,19 +143,6 @@ export default function CaseStudy() {
                       {t.caseStudy.result}
                     </span>
                   </div>
-                  {study.result && (
-                    <div className="space-y-4">
-                      {study.result.map((paragraph) => (
-                        <p
-                          key={paragraph}
-                          className="text-sm leading-relaxed text-muted break-words sm:text-base"
-                        >
-                          {paragraph}
-                        </p>
-                      ))}
-                    </div>
-                  )}
-
                   {study.storeLinks && (
                     <div className="flex flex-col gap-2 xs:flex-row xs:flex-wrap sm:gap-3">
                       {study.storeLinks.playStoreUrl && (
