@@ -19,6 +19,7 @@ export interface CaseStudyData {
   overview: string;
   highlights: string[];
   tech: string[];
+  result?: string[];
   metrics: { label: string; value: string; caption?: string }[];
   note?: string;
   storeLinks?: {
@@ -54,6 +55,39 @@ export interface Education {
 
 export const projects: Project[] = [
   {
+    id: "pressensi",
+    name: "Pressensi",
+    description:
+      "Operator attendance app used at terminal sites, deployed across Java with plans for nationwide expansion.",
+    impact: "500+ Monthly Active Devices (Android) • As of December 2026",
+    note: "Available as \"Pressensi\" on Google Play and \"My Pressence\" on the App Store.",
+    tech: [
+      "Flutter",
+      "REST API",
+      "Geofencing",
+      "Firebase",
+    ],
+    color: "#1D5BD8",
+    image: "/projects/pressensi.jpg",
+    gradient: "from-primary-500/10 to-teal-500/5",
+    galleryImages: [
+      "/projects/pressensi/preview-1.jpg",
+      "/projects/pressensi/preview-2.jpg",
+      "/projects/pressensi/preview-3.jpg",
+      "/projects/pressensi/preview-4.jpg",
+      "/projects/pressensi/preview-5.jpg",
+      "/projects/pressensi/preview-6.jpg",
+    ],
+    galleryAlts: [
+      "Pressensi home screen with attendance summary and weekly schedule",
+      "Pressensi ticket list with open tickets",
+      "Pressensi inventory request screen",
+      "Pressensi device inspection form",
+      "Pressensi listing on Google Play",
+      "My Pressence listing on the App Store",
+    ],
+  },
+  {
     id: "itms",
     name: "ITMS",
     description:
@@ -86,39 +120,6 @@ export const projects: Project[] = [
       "ITMS displays installed beside a restroom entrance at Soekarno-Hatta Airport",
       "ITMS displays on both sides of a restroom entrance at the airport",
       "ITMS displays mounted at a restroom corridor entrance at the airport",
-    ],
-  },
-  {
-    id: "pressensi",
-    name: "Pressensi",
-    description:
-      "Operator attendance app used at terminal sites, deployed across Java with plans for nationwide expansion.",
-    impact: "500+ Monthly Active Devices (Android) • As of December 2026",
-    note: "Available as \"Pressensi\" on Google Play and \"My Pressence\" on the App Store.",
-    tech: [
-      "Flutter",
-      "REST API",
-      "Geofencing",
-      "Firebase",
-    ],
-    color: "#1D5BD8",
-    image: "/projects/pressensi.jpg",
-    gradient: "from-primary-500/10 to-teal-500/5",
-    galleryImages: [
-      "/projects/pressensi/preview-1.jpg",
-      "/projects/pressensi/preview-2.jpg",
-      "/projects/pressensi/preview-3.jpg",
-      "/projects/pressensi/preview-4.jpg",
-      "/projects/pressensi/preview-5.jpg",
-      "/projects/pressensi/preview-6.jpg",
-    ],
-    galleryAlts: [
-      "Pressensi home screen with attendance summary and weekly schedule",
-      "Pressensi ticket list with open tickets",
-      "Pressensi inventory request screen",
-      "Pressensi device inspection form",
-      "Pressensi listing on Google Play",
-      "My Pressence listing on the App Store",
     ],
   },
   {
@@ -214,36 +215,6 @@ export const projects: Project[] = [
 
 export const caseStudies: CaseStudyData[] = [
   {
-    id: "itms-case",
-    projectName: "ITMS — Integrated Toilet Management System",
-    role: "Mobile Engineer",
-    overview:
-      "Android TV monitoring platform for real-time toilet occupancy and facility status across the Domestic and International areas of Soekarno-Hatta Airport. Integrated with IoT sensors that detect each stall's status, giving operations staff a live centralized dashboard.",
-    highlights: [
-      "Designed and built the monitoring app with Flutter and GetX.",
-      "Integrated IoT sensors over WebSocket for real-time data sync.",
-      "Built a live dashboard showing the status of every toilet stall.",
-      "Built a dedicated Android TV app running stably 24/7 on 4 operational displays.",
-      "Implemented Device Owner Mode for full control of Android TV devices.",
-      "Integrated MDM for remote management: app install, update and removal, device reboot, app launch, and kiosk mode.",
-      "Built an app licensing system so devices run only during an active license period.",
-      "Optimized performance for long-term stability in an airport environment.",
-    ],
-    tech: [
-      "Flutter",
-      "GetX",
-      "WebSocket",
-      "IoT",
-      "MDM",
-      "Device Owner Mode",
-      "Android TV",
-    ],
-    metrics: [
-      { label: "Displays", value: "4", caption: "2 Domestic, 2 International" },
-    ],
-    gradient: "from-primary-500 to-teal-500",
-  },
-  {
     id: "pressensi-case",
     projectName: "Pressensi (Android) · My Pressence (iOS)",
     role: "Mobile Engineer",
@@ -278,6 +249,42 @@ export const caseStudies: CaseStudyData[] = [
     gradient: "from-primary-500 to-teal-500",
   },
   {
+    id: "itms-case",
+    projectName: "ITMS — Integrated Toilet Management System",
+    role: "Mobile Engineer",
+    overview:
+      "Android TV monitoring platform for real-time toilet occupancy and facility status across the Domestic and International areas of Soekarno-Hatta Airport. Integrated with IoT sensors that detect each stall's status, giving operations staff a live centralized dashboard.",
+    highlights: [
+      "Designed and built the monitoring app with Flutter and GetX.",
+      "Integrated IoT sensors over WebSocket for real-time data sync.",
+      "Built a live dashboard showing the status of every toilet stall.",
+      "Built a dedicated Android TV app running stably 24/7 on 4 operational displays.",
+      "Implemented Device Owner Mode for full control of Android TV devices.",
+      "Integrated MDM for remote management: app install, update and removal, device reboot, app launch, and kiosk mode.",
+      "Built an app licensing system so devices run only during an active license period.",
+      "Optimized performance for long-term stability in an airport environment.",
+    ],
+    tech: [
+      "Flutter",
+      "GetX",
+      "WebSocket",
+      "IoT",
+      "MDM",
+      "Device Owner Mode",
+      "Android TV",
+    ],
+    result: [
+      "Successfully deployed across Domestic and International terminals at Soekarno-Hatta Airport. The system provides real-time toilet occupancy monitoring, enables remote device management, and maintains 24/7 operational stability — setting a new standard for smart facility management in Indonesian airports.",
+      "Running 24/7 on 4 operational displays at Soekarno-Hatta Airport — 2 in the Domestic terminal and 2 in the International terminal.",
+    ],
+    metrics: [
+      { label: "Deployment", value: "Soekarno-Hatta" },
+      { label: "Platform", value: "Android TV" },
+      { label: "Protocol", value: "WebSocket IoT" },
+    ],
+    gradient: "from-primary-500 to-teal-500",
+  },
+  {
     id: "tilikeen-case",
     projectName: "Tilikeen — Smart Meeting Room System",
     role: "Mobile Engineer",
@@ -298,8 +305,13 @@ export const caseStudies: CaseStudyData[] = [
       "Socket.IO",
       "REST API",
     ],
+    result: [
+      "Successfully deployed across all 21 meeting rooms at Sarinah Building, Jakarta, with publication on Google Play Store. The platform delivers real-time room availability, instant booking, environmental monitoring, and a seamless user experience for building management and tenants alike.",
+    ],
     metrics: [
       { label: "Displays / Rooms", value: "21", caption: "1 display per meeting room" },
+      { label: "Location", value: "Sarinah" },
+      { label: "Store", value: "Play Store" },
     ],
     storeLinks: {
       playStoreUrl: "https://play.google.com/store/apps/details?id=com.ayodya.tilikeen",
@@ -327,7 +339,12 @@ export const caseStudies: CaseStudyData[] = [
       "Optimized for Huawei Tablets",
       "REST API",
     ],
+    result: [
+      "Successfully deployed at M-IDES Skadik 502, Subang — West Java. The platform enables digital attendance tracking, online examinations and quizzes, assignment management, and multimedia learning — transforming the educational experience for students and instructors with a modern, tablet-optimized mobile solution.",
+    ],
     metrics: [
+      { label: "Location", value: "Subang, Jabar" },
+      { label: "Platform", value: "Huawei Tablet" },
       { label: "Devices", value: "51" },
     ],
     gradient: "from-primary-500 to-teal-500",
@@ -579,6 +596,5 @@ export const stackHighlights: { name: string; icon: string }[] = [
 export const contactInfo = {
   email: "iqromabadi15@gmail.com",
   linkedin: "https://www.linkedin.com/in/iqromabadi",
-  //github: 'https://github.com/iqromabadi',
   whatsapp: "+6282136987734",
 };

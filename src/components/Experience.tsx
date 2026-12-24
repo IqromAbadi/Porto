@@ -20,7 +20,6 @@ export default function Experience() {
   return (
     <section id="experience" className="relative py-32 lg:py-40">
       <div className="mx-auto max-w-screen-2xl px-6 lg:px-12">
-        {/* Section Header */}
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 30 }}
@@ -34,9 +33,7 @@ export default function Experience() {
           <h2 className="mt-4 text-display-lg text-ink">{t.experience.title}</h2>
         </motion.div>
 
-        {/* Timeline */}
         <div className="relative">
-          {/* Vertical line */}
           <div className="absolute left-0 top-2 h-full w-px bg-line lg:left-1/2 lg:-translate-x-px" />
 
           <div className="space-y-20">
@@ -49,7 +46,6 @@ export default function Experience() {
                 viewport={{ once: true, margin: "-50px" }}
                 className="relative grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-16"
               >
-                {/* Timeline dot */}
                 <div className="absolute left-0 top-2 flex h-2.5 w-2.5 -translate-x-[5px] items-center justify-center lg:left-1/2 lg:-translate-x-[5px]">
                   <div className="h-2.5 w-2.5 rounded-full border-2 border-primary bg-white ring-4 ring-primary-50" />
                 </div>
@@ -63,7 +59,6 @@ export default function Experience() {
                       index % 2 === 0 ? "lg:pr-16 lg:text-right" : "lg:pl-16"
                     }`}
                   >
-                    {/* Period badge */}
                     <span className="inline-block rounded-full border border-line bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
                       {exp.period}
                     </span>
@@ -74,7 +69,6 @@ export default function Experience() {
                     <p className="mt-2 text-base font-medium text-muted">
                       {exp.company}
                     </p>
-                    {/* Achievements */}
                     <ul
                       className={`mt-6 space-y-3 ${
                         index % 2 === 0 ? "lg:text-right" : ""

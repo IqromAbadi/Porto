@@ -30,14 +30,6 @@ const getContactMethods = (linkedinValue: string) => [
     color: "group-hover:text-[#0A66C2] group-hover:border-[#0A66C2]",
     bg: "group-hover:bg-blue-50",
   },
-  // {
-  //   icon: Github,
-  //   label: "GitHub",
-  //   value: "View my code",
-  //   href: contactInfo.github,
-  //   color: "group-hover:text-ink group-hover:border-ink",
-  //   bg: "group-hover:bg-mist",
-  // },
   {
     icon: MessageCircle,
     label: "WhatsApp",
@@ -56,7 +48,6 @@ export default function Contact() {
     <section id="contact" className="relative py-32 lg:py-40">
       <div className="mx-auto max-w-screen-2xl px-6 lg:px-12">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-24">
-          {/* Left - Intro */}
           <motion.div
             ref={ref}
             initial={{ opacity: 0, y: 30 }}
@@ -71,7 +62,6 @@ export default function Contact() {
               {t.contact.intro}
             </p>
 
-            {/* Quick CTA */}
             <div className="mt-8 flex flex-wrap gap-3 self-start">
               <a
                 href={`mailto:${contactInfo.email}`}
@@ -90,7 +80,6 @@ export default function Contact() {
             </div>
           </motion.div>
 
-          {/* Right - Contact Cards */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={isVisible ? { opacity: 1, x: 0 } : {}}

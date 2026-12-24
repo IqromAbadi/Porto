@@ -24,7 +24,6 @@ export default function CaseStudy() {
   return (
     <section id="case-studies" className="relative border-y border-white/70 bg-white/40 py-32 lg:py-40">
       <div className="mx-auto max-w-screen-2xl px-6 lg:px-12">
-        {/* Section Header */}
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 30 }}
@@ -41,7 +40,6 @@ export default function CaseStudy() {
           </p>
         </motion.div>
 
-        {/* Case Studies */}
         <div className="space-y-32">
           {caseStudies.map((study, studyIndex) => (
             <motion.div
@@ -55,7 +53,6 @@ export default function CaseStudy() {
               }}
               className="space-y-16"
             >
-              {/* Overview & Highlights */}
               <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-24">
                 <motion.div variants={fadeInUp} className="flex flex-col gap-6">
                   <div className="inline-flex items-center gap-2 self-start rounded-full border border-line bg-white px-4 py-1.5">
@@ -79,9 +76,6 @@ export default function CaseStudy() {
                       </span>{" "}
                       {study.role}
                     </span>
-                    {/* <span className="flex items-center gap-1.5">
-                      <span className="font-semibold text-ink">Duration:</span> {study.duration}
-                    </span> */}
                   </div>
                   <p className="text-sm sm:text-base leading-relaxed text-muted break-words">
                     {study.overview}
@@ -95,7 +89,6 @@ export default function CaseStudy() {
                       {t.caseStudy.highlights}
                     </span>
                   </div>
-                  {/* Highlights card */}
                   <div className="rounded-2xl border border-line bg-white p-4 sm:p-6">
                     <div className="grid gap-1.5 sm:gap-2">
                       {study.highlights.map((item, i) => (
@@ -114,7 +107,6 @@ export default function CaseStudy() {
                 </motion.div>
               </div>
 
-              {/* Tech & Results */}
               <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-24">
                 <motion.div variants={fadeInUp} className="flex flex-col gap-6">
                   <div className="inline-flex items-center gap-2 self-start rounded-full border border-line bg-white px-4 py-1.5">
@@ -123,7 +115,6 @@ export default function CaseStudy() {
                       {t.caseStudy.builtWith}
                     </span>
                   </div>
-                  {/* Tech tags */}
                   <div
                     className={`relative overflow-hidden rounded-2xl bg-gradient-to-br ${study.gradient} p-0.5`}
                   >
@@ -152,7 +143,19 @@ export default function CaseStudy() {
                       {t.caseStudy.result}
                     </span>
                   </div>
-                  {/* Production store links */}
+                  {study.result && (
+                    <div className="space-y-4">
+                      {study.result.map((paragraph) => (
+                        <p
+                          key={paragraph}
+                          className="text-sm leading-relaxed text-muted break-words sm:text-base"
+                        >
+                          {paragraph}
+                        </p>
+                      ))}
+                    </div>
+                  )}
+
                   {study.storeLinks && (
                     <div className="flex flex-col gap-2 xs:flex-row xs:flex-wrap sm:gap-3">
                       {study.storeLinks.playStoreUrl && (
@@ -191,7 +194,6 @@ export default function CaseStudy() {
                     </div>
                   )}
 
-                  {/* Metrics Grid */}
                   <div className="grid grid-cols-1 gap-2 xs:grid-cols-2 sm:grid-cols-3 sm:gap-3">
                     {study.metrics.map((metric, i) => (
                       <div
@@ -215,7 +217,6 @@ export default function CaseStudy() {
                 </motion.div>
               </div>
 
-              {/* Divider */}
               {studyIndex < caseStudies.length - 1 && (
                 <div className="pt-8 lg:pt-16">
                   <div className="section-divider" />

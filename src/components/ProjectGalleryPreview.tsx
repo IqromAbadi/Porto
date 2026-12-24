@@ -308,12 +308,7 @@ export default function ProjectGalleryPreview({
                 </span>
               </div>
 
-              {/*
-                Both limits are explicit so portrait (1080x1920) and landscape
-                (3086x1940) screenshots always fit whole:
-                height = viewport - overlay padding (4rem) - frame padding (1rem) - caption (~3rem) - 1rem air
-                width  = viewport - room for the prev/next buttons on each side
-              */}
+              {/* Explicit height and width limits keep portrait and landscape screenshots whole. */}
               <img
                 key={activeIndex}
                 src={displayImages[activeIndex]}
@@ -512,7 +507,6 @@ export default function ProjectGalleryPreview({
 
       {mounted && createPortal(desktopLightbox, document.body)}
 
-      {/* Mobile Modal */}
       {mounted &&
         createPortal(
           <AnimatePresence>

@@ -10,11 +10,7 @@ export default function Hero() {
 
   return (
     <section id="top" className="relative flex min-h-[100svh] items-center overflow-hidden">
-      {/*
-        Single centered column. Top padding clears the fixed navbar; bottom
-        padding on lg+ leaves room for the scroll cue so it never sits on the
-        stats row on short laptop screens.
-      */}
+      {/* Top padding clears the navbar; bottom padding on lg+ keeps the scroll cue off the stats. */}
       <div className="relative z-10 mx-auto w-full max-w-5xl px-5 pb-16 pt-24 xs:pt-28 sm:px-8 sm:pb-20 sm:pt-32 lg:px-12 lg:pb-28 lg:pt-36">
         <div className="flex flex-col items-center text-center">
           <motion.div

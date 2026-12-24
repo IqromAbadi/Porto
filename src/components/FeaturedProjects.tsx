@@ -31,7 +31,6 @@ export default function FeaturedProjects() {
   return (
     <section id="projects" className="relative py-32 lg:py-40">
       <div className="mx-auto max-w-screen-2xl px-6 lg:px-12">
-        {/* Section Header */}
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 30 }}
@@ -47,7 +46,6 @@ export default function FeaturedProjects() {
           </h2>
         </motion.div>
 
-        {/* Projects Grid */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -62,7 +60,6 @@ export default function FeaturedProjects() {
                 className={`group relative overflow-hidden rounded-2xl lg:rounded-3xl glass card-hover`}
               >
                 <div className="grid grid-cols-1 items-center gap-6 lg:gap-16 p-5 lg:p-12 lg:grid-cols-2">
-                  {/* Project Image Gallery */}
                   <div className="relative order-2 lg:order-1">
                     <ProjectGalleryPreview
                       images={project.galleryImages || [project.image]}
@@ -71,7 +68,6 @@ export default function FeaturedProjects() {
                     />
                   </div>
 
-                  {/* Project Details */}
                   <div className="order-1 flex flex-col gap-6 lg:order-2">
                     <div>
                       <h3 className="text-display-sm text-ink">
@@ -87,7 +83,6 @@ export default function FeaturedProjects() {
                       </p>
                     </div>
 
-                    {/* Tech Stack */}
                     <ul className="flex flex-wrap gap-2" aria-label="Tech stack">
                       {project.tech.map((tech) => (
                         <li
@@ -99,7 +94,6 @@ export default function FeaturedProjects() {
                       ))}
                     </ul>
 
-                    {/* Impact */}
                     <div className="flex items-start gap-2 sm:gap-3 rounded-xl sm:rounded-2xl border border-line bg-white px-4 sm:px-5 py-2.5 sm:py-3">
                       <div className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-primary flex-shrink-0">
                         <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-white" />

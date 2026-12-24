@@ -82,7 +82,6 @@ export default function Metrics() {
 
   return (
     <section className="relative overflow-hidden bg-ink py-14 sm:py-16 lg:py-20">
-      {/* Background color fields */}
       <div className="pointer-events-none absolute inset-0">
         {/* Blue and teal fields give the glass panel something to blur */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_25%_40%,rgba(29,91,216,0.35),transparent_60%)]" />

@@ -60,7 +60,6 @@ export default function TechStack() {
   return (
     <section id="tech-stack" className="relative border-y border-white/70 bg-white/40 py-32 lg:py-40">
       <div className="mx-auto max-w-screen-2xl px-6 lg:px-12">
-        {/* Section Header */}
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 30 }}
@@ -76,7 +75,6 @@ export default function TechStack() {
           </h2>
         </motion.div>
 
-        {/* Tech Grid */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -91,17 +89,14 @@ export default function TechStack() {
                 variants={itemVariants}
                 className="group glass rounded-3xl p-8 transition-colors duration-500 hover:border-primary/30"
               >
-                {/* Category Icon */}
                 <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/80 transition-colors group-hover:bg-primary-50">
                   <Icon className="h-6 w-6 text-ink transition-colors group-hover:text-primary" />
                 </div>
 
-                {/* Category Name */}
                 <h3 className="mb-6 text-lg font-semibold text-ink">
                   {category.name}
                 </h3>
 
-                {/* Tech Items */}
                 <ul className="space-y-2.5">
                   {category.items.map((item) => (
                     <li
