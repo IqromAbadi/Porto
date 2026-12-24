@@ -19,9 +19,8 @@ export default function Hero() {
             transition={{ duration: 0.8, ease }}
             className="flex flex-col items-center gap-5 sm:gap-6 lg:gap-8"
           >
-            <h1 className="text-balance text-display-xl uppercase tracking-tight text-ink">
-              {t.hero.titleTop}
-              <br />
+            <h1 className="whitespace-nowrap text-[clamp(1.6rem,8.2vw,2.8rem)] font-bold uppercase leading-[1.05] tracking-tight text-ink sm:text-display-xl">
+              {t.hero.titleTop}{" "}
               <span className="text-primary">{t.hero.titleAccent}</span>
             </h1>
 
