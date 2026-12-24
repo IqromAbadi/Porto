@@ -51,6 +51,8 @@ export const t = {
   techStack: {
     eyebrow: "Skills",
     title: "Technology Stack",
+    intro:
+      "Strong in Clean Architecture, MVVM, GetX, Firebase, WebSocket, and Socket.IO, and I use AI responsibly for code analysis, debugging, refactoring, and technical documentation.",
   },
   stack: { title: "Stack in Production" },
   contact: {

@@ -90,7 +90,7 @@ export const projects: Project[] = [
     id: "itms",
     name: "ITMS",
     description:
-      "Android TV monitoring platform for real-time toilet occupancy and facility status across the Domestic and International areas of Soekarno-Hatta Airport. Integrated with IoT sensors that detect each stall's status, giving operations staff a live centralized dashboard.",
+      "Integrated Toilet Management System (ITMS) is an Android TV–based monitoring platform used to monitor the condition and usage of toilet facilities in real time across the Domestic and International areas of Soekarno-Hatta Airport. The system integrates with various IoT sensors that detect the usage status of each toilet stall, so operations staff can monitor occupancy and facility conditions live through a centralized dashboard.",
     impact: "4 Displays • 2 Domestic, 2 International • 24/7",
     tech: [
       "Flutter",
@@ -190,7 +190,7 @@ export const projects: Project[] = [
     id: "incognify",
     name: "Incognify Utility",
     description:
-      "Android app for field technicians that unifies the functions of three vehicle IoT device apps — GPS tracker monitoring and configuration plus dashcam access and recordings. Built from authorized reverse-engineering analysis, released on Google Play, and used by the company's operations technicians.",
+      "Android app for operations technicians that unifies the functions of three vehicle IoT device apps — GPS tracker monitoring and configuration plus dashcam access and recordings. Built from authorized reverse-engineering analysis, released on Google Play, and used by the company's operations technicians.",
     impact: "Google Play • 121 I/O Fields",
     tech: [
       "Flutter",
@@ -224,6 +224,8 @@ export const caseStudies: CaseStudyData[] = [
       "Implemented selfie attendance with geofencing location validation.",
       "Built operational features: departure schedules, trip history, equipment inspection, leave requests, inventory, ticketing, and productivity monitoring.",
       "Owned build, signing, and deployment to Google Play and the App Store.",
+      "As of December 2026, used by 500+ monthly active devices on Android.",
+      "Maintained app stability with a 0.00% crash rate on the latest release and 0.06% over the last 28 days, as of December 2026.",
       "Contributed to a system being prepared for nationwide scale.",
       "Collaborated with the backend team on reliability and operational data sync.",
     ],
@@ -236,7 +238,7 @@ export const caseStudies: CaseStudyData[] = [
     metrics: [
       { label: "Monthly Active Devices", value: "500+", caption: "Android" },
       { label: "Crash Rate", value: "0.00%", caption: "Latest release" },
-      { label: "Installs on Latest Version", value: "77%" },
+      { label: "Crash Rate", value: "0.06%", caption: "Last 28 days" },
     ],
     note: "Available as \"Pressensi\" on Google Play and \"My Pressence\" on the App Store. Metrics as of December 2026.",
     storeLinks: {
@@ -252,14 +254,14 @@ export const caseStudies: CaseStudyData[] = [
     projectName: "ITMS — Integrated Toilet Management System",
     role: "Mobile Engineer",
     overview:
-      "Android TV monitoring platform for real-time toilet occupancy and facility status across the Domestic and International areas of Soekarno-Hatta Airport. Integrated with IoT sensors that detect each stall's status, giving operations staff a live centralized dashboard.",
+      "Integrated Toilet Management System (ITMS) is an Android TV–based monitoring platform used to monitor the condition and usage of toilet facilities in real time across the Domestic and International areas of Soekarno-Hatta Airport. The system integrates with various IoT sensors that detect the usage status of each toilet stall, so operations staff can monitor occupancy and facility conditions live through a centralized dashboard.",
     highlights: [
       "Designed and built the monitoring app with Flutter and GetX.",
       "Integrated IoT sensors over WebSocket for real-time data sync.",
-      "Built a live dashboard showing the status of every toilet stall.",
+      "Developed a monitoring dashboard that shows the status of each toilet stall live and accurately.",
       "Built a dedicated Android TV app running stably 24/7 on 4 operational displays.",
       "Implemented Device Owner Mode for full control of Android TV devices.",
-      "Integrated MDM for remote management: app install, update and removal, device reboot, app launch, and kiosk mode.",
+      "Integrated Mobile Device Management (MDM) so devices can be managed remotely, including app update, installation, and removal, device reboot, app launch, and kiosk mode management.",
       "Built an app licensing system so devices run only during an active license period.",
       "Optimized performance for long-term stability in an airport environment.",
     ],
@@ -343,7 +345,7 @@ export const caseStudies: CaseStudyData[] = [
     projectName: "Incognify Utility",
     role: "Mobile Engineer",
     overview:
-      "Android app for field technicians that unifies the functions of three vehicle IoT device apps — GPS tracker monitoring and configuration plus dashcam access and recordings. Built from authorized reverse-engineering analysis, released on Google Play, and used by the company's operations technicians.",
+      "Android app for operations technicians that unifies the functions of three vehicle IoT device apps — GPS tracker monitoring and configuration plus dashcam access and recordings. Built from authorized reverse-engineering analysis, released on Google Play, and used by the company's operations technicians.",
     highlights: [
       "Built solo with Flutter and GetX, from analysis, architecture, and UI design to release.",
       "Analyzed three Android APKs with JADX and apktool, assisted by AI, to map protocols, user flows, and data models for reimplementation.",
@@ -389,118 +391,49 @@ export const techCategories: TechCategory[] = [
     ],
   },
   {
-    name: "Architecture & State Management",
-    icon: "Layers",
-    items: [
-      "Clean Architecture",
-      "MVVM",
-      "Feature-based Architecture",
-      "GetX",
-    ],
-  },
-  {
-    name: "API & Real-Time",
-    icon: "Webhook",
-    items: [
-      "REST API",
-      "WebSocket",
-      "Socket.IO",
-      "JSON",
-      "IoT Integration",
-    ],
-  },
-  {
-    name: "Cloud & Services",
-    icon: "Cloud",
-    items: [
-      "Firebase",
-      "Firebase Authentication",
-      "Third-party Integrations",
-    ],
-  },
-  {
     name: "Device Management",
     icon: "ShieldCheck",
     items: [
-      "MDM",
+      "Mobile Device Management (MDM)",
       "Device Owner Mode",
       "Kiosk Mode",
-      "Remote Update/Install/Reboot",
+      "Remote update, installation, and reboot",
     ],
   },
   {
-    name: "Hardware & Media",
+    name: "Hardware & Media Integration",
     icon: "Bluetooth",
     items: [
       "Bluetooth Classic",
       "Bluetooth Low Energy",
       "TCP Socket",
       "USB Mass Storage",
+      "IoT Devices",
       "FFmpeg",
       "RTSP",
       "WebView",
     ],
   },
   {
-    name: "UI/UX",
-    icon: "Figma",
-    items: [
-      "Figma",
-      "UI Slicing",
-      "Responsive Design",
-      "Design System Implementation",
-    ],
-  },
-  {
-    name: "Testing & Quality",
-    icon: "FlaskConical",
-    items: [
-      "Unit Testing",
-      "Widget Testing",
-      "Functional Testing",
-      "Code Review",
-      "Refactoring",
-      "Performance Optimization",
-    ],
-  },
-  {
-    name: "Analysis",
+    name: "Analysis & Testing",
     icon: "Search",
     items: [
       "Reverse Engineering",
       "JADX",
       "apktool",
+      "Unit Testing",
+      "Widget Testing",
     ],
   },
   {
-    name: "Deployment",
-    icon: "Rocket",
-    items: [
-      "Build",
-      "Signing",
-      "Versioning",
-      "Google Play & App Store Release",
-    ],
-  },
-  {
-    name: "AI-Assisted Development",
-    icon: "Sparkles",
-    items: [
-      "ChatGPT",
-      "GitHub Copilot",
-      "DeepSeek",
-      "AI agents for code analysis, debugging, refactoring, test scenarios, and technical documentation",
-    ],
-  },
-  {
-    name: "Additional",
+    name: "Additional Skills",
     icon: "Cpu",
     items: [
-      "Swift (basic)",
+      "Basic Swift",
       "Git",
       "Technical Documentation",
       "Problem Solving",
-      "Systems & Networking Fundamentals",
+      "Basic understanding of systems and networking",
     ],
   },
 ];
@@ -509,7 +442,7 @@ export const experiences: Experience[] = [
   {
     role: "Mobile Engineer",
     company: "PT Ayodya Dialog Semesta",
-    period: "Oct 2024 – Present",
+    period: "Oct 2024 – Jan 2027",
     achievements: [
       "Build production apps for clients end to end (including ITMS, Pressensi, and Tilikeen), from planning and architecture to coding, integration, and launch.",
       "Built an Android TV monitoring app running 24/7 on 4 operational displays at Soekarno-Hatta Airport (2 Domestic, 2 International terminals).",
@@ -570,16 +503,16 @@ export const stackHighlights: { name: string; icon: string }[] = [
   { name: "Socket.IO", icon: "Plug" },
   { name: "Firebase", icon: "Flame" },
   { name: "Bluetooth Classic", icon: "Bluetooth" },
-  { name: "IoT Integration", icon: "Cpu" },
+  { name: "IoT Devices", icon: "Cpu" },
   { name: "FFmpeg", icon: "Film" },
   { name: "RTSP", icon: "Video" },
+  { name: "TCP Socket", icon: "Network" },
+  { name: "USB Mass Storage", icon: "Usb" },
   { name: "Google Play", icon: "Play" },
   { name: "App Store", icon: "Store" },
   { name: "MDM", icon: "ShieldCheck" },
   { name: "Device Owner Mode", icon: "Lock" },
   { name: "Kiosk Mode", icon: "Monitor" },
-  { name: "Figma", icon: "Figma" },
-  { name: "AI-Assisted Development", icon: "Sparkles" },
 ];
 
 export const contactInfo = {

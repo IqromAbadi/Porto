@@ -4,37 +4,17 @@ import { motion } from "framer-motion";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { t } from "@/data/copy";
 import { techCategories } from "@/data/portfolio";
-import {
-  Bluetooth,
-  Cloud,
-  Cpu,
-  Figma,
-  FlaskConical,
-  Layers,
-  Rocket,
-  Search,
-  ShieldCheck,
-  Smartphone,
-  Sparkles,
-  Webhook,
-} from "lucide-react";
+import { Bluetooth, Cpu, Search, ShieldCheck, Smartphone } from "lucide-react";
 
 const iconComponents: Record<
   string,
   React.ComponentType<{ className?: string }>
 > = {
   Bluetooth,
-  Cloud,
   Cpu,
-  Figma,
-  FlaskConical,
-  Layers,
-  Rocket,
   Search,
   ShieldCheck,
   Smartphone,
-  Sparkles,
-  Webhook,
 };
 
 const containerVariants = {
@@ -73,6 +53,9 @@ export default function TechStack() {
           <h2 className="mt-4 text-display-lg text-ink">
             {t.techStack.title}
           </h2>
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted">
+            {t.techStack.intro}
+          </p>
         </motion.div>
 
         <motion.div
