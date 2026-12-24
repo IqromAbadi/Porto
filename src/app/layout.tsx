@@ -1,19 +1,18 @@
 import type { Metadata } from 'next';
 import './globals.css';
 
-const TITLE = 'Iqrom Abadi — Mobile Engineer | Building Scalable Mobile Products';
+const TITLE = 'Iqrom Abadi — Mobile Engineer';
 const DESCRIPTION =
-  'Mobile Engineer specializing in Flutter, Clean Architecture, Real-Time Systems, and Enterprise Mobile Applications. Building scalable mobile products for Android and iOS.';
+  'Mobile Engineer building Flutter apps end to end for Android, iOS, Android TV, and tablets — from architecture and UI/UX implementation to REST API and real-time integration, testing, and release to Google Play and the App Store. My apps run in real operations: 24/7 IoT monitoring at Soekarno-Hatta Airport, location-based attendance on 500+ monthly active devices, smart meeting rooms, and digital learning.';
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: [
     'Mobile Engineer',
-    'Flutter Developer',
-    'Enterprise Mobile Applications',
+    'Flutter',
+    'Android TV',
     'Clean Architecture',
-    'Real-Time Systems',
     'Android',
     'iOS',
     'Iqrom Abadi',

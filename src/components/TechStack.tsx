@@ -4,22 +4,37 @@ import { motion } from "framer-motion";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { t } from "@/data/copy";
 import { techCategories } from "@/data/portfolio";
-import { Smartphone, Layers, Cloud, Cpu } from "lucide-react";
+import {
+  Bluetooth,
+  Cloud,
+  Cpu,
+  Figma,
+  FlaskConical,
+  Layers,
+  Rocket,
+  Search,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+  Webhook,
+} from "lucide-react";
 
 const iconComponents: Record<
   string,
   React.ComponentType<{ className?: string }>
 > = {
-  Smartphone,
-  Layers,
+  Bluetooth,
   Cloud,
   Cpu,
-};
-
-const levelColors: Record<string, string> = {
-  expert: "bg-accent",
-  advanced: "bg-primary",
-  proficient: "bg-faint/60",
+  Figma,
+  FlaskConical,
+  Layers,
+  Rocket,
+  Search,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+  Webhook,
 };
 
 const containerVariants = {
@@ -87,41 +102,19 @@ export default function TechStack() {
                 </h3>
 
                 {/* Tech Items */}
-                <div className="space-y-3">
+                <ul className="space-y-2.5">
                   {category.items.map((item) => (
-                    <div
-                      key={item.name}
-                      className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1"
+                    <li
+                      key={item}
+                      className="break-words text-sm font-medium text-muted transition-colors group-hover:text-ink"
                     >
-                      <span className="min-w-0 flex-1 break-words text-sm font-medium text-muted transition-colors group-hover:text-ink">
-                        {item.name}
-                      </span>
-                      <div className="flex flex-shrink-0 items-center gap-2">
-                        <div
-                          className={`h-1.5 w-1.5 rounded-full ${levelColors[item.level]}`}
-                        />
-                        <span className="text-[10px] font-medium uppercase tracking-wider text-faint">
-                          {t.techStack.levels[item.level]}
-                        </span>
-                      </div>
-                    </div>
+                      {item}
+                    </li>
                   ))}
-                </div>
+                </ul>
               </motion.div>
             );
           })}
-        </motion.div>
-
-        {/* Bottom quote */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-16 text-center"
-        >
-          <p className="text-sm text-faint">
-            {t.techStack.quote}
-          </p>
         </motion.div>
       </div>
     </section>

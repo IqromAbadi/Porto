@@ -23,7 +23,7 @@ export default function Hero() {
             transition={{ duration: 0.8, ease }}
             className="flex flex-col items-center gap-5 sm:gap-6 lg:gap-8"
           >
-            <h1 className="text-balance text-display-xl tracking-tight text-ink">
+            <h1 className="text-balance text-display-xl uppercase tracking-tight text-ink">
               {t.hero.titleTop}
               <br />
               <span className="text-primary">{t.hero.titleAccent}</span>

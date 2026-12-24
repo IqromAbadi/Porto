@@ -74,10 +74,6 @@ export default function Experience() {
                     <p className="mt-2 text-base font-medium text-muted">
                       {exp.company}
                     </p>
-                    <p className="mt-4 text-sm leading-relaxed text-faint">
-                      {exp.description}
-                    </p>
-
                     {/* Achievements */}
                     <ul
                       className={`mt-6 space-y-3 ${

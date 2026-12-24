@@ -6,7 +6,7 @@ import { caseStudies } from "@/data/portfolio";
 import { t } from "@/data/copy";
 import { Apple, CheckCircle2, Play } from "lucide-react";
 
-// "Pressensi — Nationwide Attendance" -> "Pressensi"
+// "ITMS — Integrated Toilet Management System" -> "ITMS"
 const appName = (projectName: string) => projectName.split(/\s[—:]\s|:\s/)[0];
 
 const fadeInUp = {
@@ -55,13 +55,13 @@ export default function CaseStudy() {
               }}
               className="space-y-16"
             >
-              {/* Problem & Challenge */}
+              {/* Overview & Highlights */}
               <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-24">
                 <motion.div variants={fadeInUp} className="flex flex-col gap-6">
                   <div className="inline-flex items-center gap-2 self-start rounded-full border border-line bg-white px-4 py-1.5">
                     <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
                     <span className="text-xs font-semibold uppercase tracking-wider text-muted">
-                      {t.caseStudy.problem}
+                      {t.caseStudy.overview}
                     </span>
                   </div>
                   <h3 className="text-display-sm text-ink break-words">
@@ -84,7 +84,7 @@ export default function CaseStudy() {
                     </span> */}
                   </div>
                   <p className="text-sm sm:text-base leading-relaxed text-muted break-words">
-                    {study.problem}
+                    {study.overview}
                   </p>
                 </motion.div>
 
@@ -92,20 +92,13 @@ export default function CaseStudy() {
                   <div className="inline-flex items-center gap-2 self-start rounded-full border border-line bg-white px-4 py-1.5">
                     <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                     <span className="text-xs font-semibold uppercase tracking-wider text-muted">
-                      {t.caseStudy.challenge}
+                      {t.caseStudy.highlights}
                     </span>
                   </div>
-                  <p className="text-sm sm:text-base leading-relaxed text-muted break-words">
-                    {study.challenge}
-                  </p>
-
-                  {/* Architecture preview card */}
+                  {/* Highlights card */}
                   <div className="rounded-2xl border border-line bg-white p-4 sm:p-6">
-                    <div className="mb-3 sm:mb-4 text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-faint">
-                      {t.caseStudy.architecture}
-                    </div>
                     <div className="grid gap-1.5 sm:gap-2">
-                      {study.architecture.map((item, i) => (
+                      {study.highlights.map((item, i) => (
                         <div
                           key={i}
                           className="flex items-start gap-2 sm:gap-3"
@@ -121,20 +114,16 @@ export default function CaseStudy() {
                 </motion.div>
               </div>
 
-              {/* Solution & Result */}
+              {/* Tech & Results */}
               <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-24">
                 <motion.div variants={fadeInUp} className="flex flex-col gap-6">
                   <div className="inline-flex items-center gap-2 self-start rounded-full border border-line bg-white px-4 py-1.5">
                     <span className="h-1.5 w-1.5 rounded-full bg-teal" />
                     <span className="text-xs font-semibold uppercase tracking-wider text-muted">
-                      {t.caseStudy.solution}
+                      {t.caseStudy.builtWith}
                     </span>
                   </div>
-                  <p className="text-sm sm:text-base leading-relaxed text-muted break-words">
-                    {study.solution}
-                  </p>
-
-                  {/* Architecture diagram placeholder */}
+                  {/* Tech tags */}
                   <div
                     className={`relative overflow-hidden rounded-2xl bg-gradient-to-br ${study.gradient} p-0.5`}
                   >
@@ -143,17 +132,14 @@ export default function CaseStudy() {
                         {t.caseStudy.techStack}
                       </div>
                       <ul className="flex flex-wrap gap-1.5 sm:gap-2" aria-label={t.caseStudy.techStack}>
-                        {study.architecture.map((item, i) => {
-                          const tech = item.split(" with ")[0].split(" ")[0];
-                          return (
-                            <li
-                              key={i}
-                              className="rounded-full bg-mist px-2.5 sm:px-3 py-1 text-[10px] sm:text-xs font-medium text-muted"
-                            >
-                              {tech}
-                            </li>
-                          );
-                        })}
+                        {study.tech.map((tech) => (
+                          <li
+                            key={tech}
+                            className="rounded-full bg-mist px-2.5 sm:px-3 py-1 text-[10px] sm:text-xs font-medium text-muted"
+                          >
+                            {tech}
+                          </li>
+                        ))}
                       </ul>
                     </div>
                   </div>
@@ -166,20 +152,6 @@ export default function CaseStudy() {
                       {t.caseStudy.result}
                     </span>
                   </div>
-                  <div className="space-y-4">
-                    {(Array.isArray(study.result)
-                      ? study.result
-                      : [study.result]
-                    ).map((paragraph) => (
-                      <p
-                        key={paragraph}
-                        className="text-sm leading-relaxed text-muted break-words sm:text-base"
-                      >
-                        {paragraph}
-                      </p>
-                    ))}
-                  </div>
-
                   {/* Production store links */}
                   {study.storeLinks && (
                     <div className="flex flex-col gap-2 xs:flex-row xs:flex-wrap sm:gap-3">

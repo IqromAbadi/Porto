@@ -11,10 +11,10 @@ export const t = {
     contact: "Contact",
   },
   hero: {
-    titleTop: "BUILDING SCALABLE",
-    titleAccent: "MOBILE PRODUCTS",
+    titleTop: "Mobile",
+    titleAccent: "Engineer",
     intro:
-      "I'm Iqrom Abadi, a mobile engineer building Flutter apps for Android and iOS. My apps run real-time IoT monitoring at Soekarno-Hatta Airport and daily attendance for field teams across Java.",
+      "Mobile Engineer building Flutter apps end to end for Android, iOS, Android TV, and tablets — from architecture and UI/UX implementation to REST API and real-time integration, testing, and release to Google Play and the App Store. My apps run in real operations: 24/7 IoT monitoring at Soekarno-Hatta Airport, location-based attendance on 500+ monthly active devices, smart meeting rooms, and digital learning.",
     stats: [
       { value: "5", label: "Production Apps" },
       { value: "500+", label: "Monthly Active Devices" },
@@ -32,13 +32,12 @@ export const t = {
     eyebrow: "Deep Dive",
     title: "Case Studies",
     intro:
-      "An in-depth look at the architecture, challenges, and impact behind the most significant enterprise mobile applications I've built.",
-    problem: "The Problem",
-    challenge: "The Challenge",
-    solution: "The Solution",
-    result: "The Result",
+      "A closer look at each production app: what it does, what I built, and the numbers behind it.",
+    overview: "Overview",
+    highlights: "What I Built",
+    builtWith: "Built With",
+    result: "Results",
     role: "Role:",
-    architecture: "Architecture Overview",
     techStack: "Technology Stack",
     viewOnPlay: "View on Google Play",
     viewOnAppStore: "View on App Store",
@@ -50,17 +49,14 @@ export const t = {
   experience: { eyebrow: "Career", title: "Experience" },
   education: { eyebrow: "Background", title: "Education & Certifications" },
   techStack: {
-    eyebrow: "Expertise",
+    eyebrow: "Skills",
     title: "Technology Stack",
-    levels: { expert: "expert", advanced: "advanced", proficient: "proficient" },
-    quote:
-      "Built with Clean Architecture principles for maintainable, scalable enterprise applications",
   },
   stack: { title: "Stack in Production" },
   contact: {
     eyebrow: "Contact",
     intro:
-      "Interested in building scalable mobile applications or collaborating on your next product? I'd love to hear from you.",
+      "Interested in working together on a mobile product? I'd love to hear from you.",
     sendEmail: "Send Email",
     downloadCv: "Download CV",
     linkedinValue: "Connect with me",

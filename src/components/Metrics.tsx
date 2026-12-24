@@ -16,7 +16,7 @@ import {
   Flame,
   Layers,
   Lock,
-  MapPin,
+  Monitor,
   Play,
   Plug,
   Radio,
@@ -26,8 +26,8 @@ import {
   Store,
   Target,
   Tv,
+  Video,
   Webhook,
-  Workflow,
   Zap,
 } from "lucide-react";
 
@@ -43,7 +43,7 @@ const icons: Record<string, React.ComponentType<{ className?: string }>> = {
   Flame,
   Layers,
   Lock,
-  MapPin,
+  Monitor,
   Play,
   Plug,
   Radio,
@@ -53,8 +53,8 @@ const icons: Record<string, React.ComponentType<{ className?: string }>> = {
   Store,
   Target,
   Tv,
+  Video,
   Webhook,
-  Workflow,
   Zap,
 };
 
